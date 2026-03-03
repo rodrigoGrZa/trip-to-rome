@@ -1,0 +1,646 @@
+trip:
+  city: "Rome"
+  dates:
+    start: "2026-03-04"
+    end: "2026-03-07"
+  hotel:
+    name: "Domus Vitra"
+    address: "Via Cavour, 275, 00184 Roma RM, Italia"
+    maps:
+      place: "https://www.google.com/maps/search/?api=1&query=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%2000184%20Roma"
+  notes:
+    language: "es"
+    pacing: "walk-first"
+    ticketed_priority:
+      - "Colosseum/Forum/Palatine: early slot"
+      - "Galleria Borghese: timed entry"
+      - "Pantheon interior: ticketed entry"
+    tips:
+      - "Google Maps times can vary; treat durations as estimates."
+      - "Keep buffer around ticketed entries (security + queues)."
+      - "Use comfortable shoes; most legs are walkable from Via Cavour."
+
+days:
+  - day_id: "D1"
+    date: "2026-03-04"
+    label: "Llegada + Roma cerca del hotel (sin tickets)"
+    steps:
+      - step_id: "D1-S0"
+        time:
+          start: "14:05"
+          end: "15:30"
+        title: "Llegada + traslado + check-in"
+        from:
+          name: "Arrivals (FCO/Ciampino/Termini según tu ruta)"
+          maps_hint: "Define tu punto de llegada en la app"
+        to:
+          name: "Domus Vitra (Hotel)"
+          address: "Via Cavour, 275, 00184 Roma RM, Italia"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma"
+        move:
+          mode: "transit_or_taxi"
+          estimated_duration_min: 45
+        description: "Bloque flexible para llegada, transporte y acomodarte."
+      - step_id: "D1-S1"
+        time:
+          start: "16:00"
+          end: "16:45"
+        title: "Basílica de Santa Maria Maggiore"
+        from:
+          name: "Domus Vitra (Hotel)"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma"
+        to:
+          name: "Basilica di Santa Maria Maggiore"
+          address: "Piazza di Santa Maria Maggiore, Roma"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Basilica%20di%20Santa%20Maria%20Maggiore%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma&destination=Basilica%20di%20Santa%20Maria%20Maggiore%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 12
+        description: "Una de las grandes basílicas de Roma. Perfecta para empezar cerca del hotel y entrar en modo 'Roma antigua'."
+      - step_id: "D1-S2"
+        time:
+          start: "16:45"
+          end: "17:05"
+        title: "Paseo hacia el Coliseo (exterior)"
+        from:
+          name: "Santa Maria Maggiore"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Basilica%20di%20Santa%20Maria%20Maggiore%2C%20Roma"
+        to:
+          name: "Colosseo (exterior)"
+          address: "Piazza del Colosseo, Roma"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Colosseo%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Basilica%20di%20Santa%20Maria%20Maggiore%2C%20Roma&destination=Colosseo%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 20
+        description: "Bajada agradable por zona Monti/Fori. Primer impacto del Coliseo sin necesidad de entrada."
+      - step_id: "D1-S3"
+        time:
+          start: "17:05"
+          end: "18:00"
+        title: "Coliseo + Arco de Constantino + Via dei Fori Imperiali (exterior)"
+        from:
+          name: "Colosseo"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Colosseo%2C%20Roma"
+        to:
+          name: "Via dei Fori Imperiali (paseo)"
+          address: "Via dei Fori Imperiali, Roma"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Via%20dei%20Fori%20Imperiali%2C%20Roma"
+        move:
+          mode: "walk"
+          estimated_duration_min: 0
+        description: "Paseo monumental entre ruinas imperiales. Sin colas: sólo disfrutar vistas y ambiente."
+      - step_id: "D1-S4"
+        time:
+          start: "18:00"
+          end: "18:20"
+        title: "Camino a Piazza Venezia"
+        from:
+          name: "Via dei Fori Imperiali"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Via%20dei%20Fori%20Imperiali%2C%20Roma"
+        to:
+          name: "Piazza Venezia"
+          address: "Piazza Venezia, Roma"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20Venezia%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Via%20dei%20Fori%20Imperiali%2C%20Roma&destination=Piazza%20Venezia%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 18
+        description: "Tramo corto para conectar con el corazón del centro histórico."
+      - step_id: "D1-S5"
+        time:
+          start: "18:20"
+          end: "19:10"
+        title: "Campidoglio + miradores al Foro + Roca Tarpeya (cerca)"
+        from:
+          name: "Piazza Venezia"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20Venezia%2C%20Roma"
+        to:
+          name: "Piazza del Campidoglio"
+          address: "Piazza del Campidoglio, Roma"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20del%20Campidoglio%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Piazza%20Venezia%2C%20Roma&destination=Piazza%20del%20Campidoglio%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 8
+        poi_nearby:
+          - name: "Roca Tarpeya (Tarpeian Rock)"
+            maps:
+              place: "https://www.google.com/maps/search/?api=1&query=Tarpeian%20Rock%2C%20Rome"
+              directions_walk_from_campidoglio: "https://www.google.com/maps/dir/?api=1&origin=Piazza%20del%20Campidoglio%2C%20Roma&destination=Tarpeian%20Rock%2C%20Rome&travelmode=walking"
+            note: "Mirador y punto histórico asociado a castigos por traición en la Roma antigua."
+        description: "El Campidoglio es un mirador brutal al Foro. A pocos pasos tienes la Roca Tarpeya para ese punto histórico concreto."
+      - step_id: "D1-S6"
+        time:
+          start: "19:10"
+          end: "19:35"
+        title: "Camino a Fontana di Trevi"
+        from:
+          name: "Campidoglio"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20del%20Campidoglio%2C%20Roma"
+        to:
+          name: "Fontana di Trevi"
+          address: "Piazza di Trevi, Roma"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Trevi%20Fountain%2C%20Rome"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Piazza%20del%20Campidoglio%2C%20Roma&destination=Trevi%20Fountain%2C%20Rome&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 23
+        description: "Clásico imprescindible; de noche suele tener un ambiente muy bueno."
+      - step_id: "D1-S7"
+        time:
+          start: "19:35"
+          end: "20:20"
+        title: "Trevi + paseo hacia el Panteón"
+        from:
+          name: "Fontana di Trevi"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Trevi%20Fountain%2C%20Rome"
+        to:
+          name: "Pantheon (exterior)"
+          address: "Piazza della Rotonda, Roma"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Pantheon%2C%20Rome"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Trevi%20Fountain%2C%20Rome&destination=Pantheon%2C%20Rome&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 18
+        description: "Paseo por calles icónicas del centro hasta una de las joyas de Roma."
+      - step_id: "D1-S8"
+        time:
+          start: "20:20"
+          end: "22:30"
+        title: "Panteón (exterior noche) + cena Navona / Campo de' Fiori"
+        from:
+          name: "Pantheon"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Pantheon%2C%20Rome"
+        to:
+          name: "Zona Piazza Navona / Campo de' Fiori"
+          maps:
+            navona: "https://www.google.com/maps/search/?api=1&query=Piazza%20Navona%2C%20Roma"
+            campo_de_fiori: "https://www.google.com/maps/search/?api=1&query=Campo%20de%27%20Fiori%2C%20Roma"
+            directions_walk_to_navona: "https://www.google.com/maps/dir/?api=1&origin=Pantheon%2C%20Rome&destination=Piazza%20Navona%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 10
+        description: "Remate perfecto del primer día: plazas con vida, buen ambiente nocturno y cena."
+  - day_id: "D2"
+    date: "2026-03-05"
+    label: "AFORO fuerte: Coliseo + Foro + Palatino + Monti + Capitolio + Trastevere"
+    steps:
+      - step_id: "D2-S0"
+        time:
+          start: "07:55"
+          end: "08:25"
+        title: "Salida hacia el Coliseo"
+        from:
+          name: "Domus Vitra (Hotel)"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma"
+        to:
+          name: "Colosseo (entrada)"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Colosseo%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma&destination=Colosseo%2C%20Roma&travelmode=walking"
+            directions_transit: "https://www.google.com/maps/dir/?api=1&origin=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma&destination=Colosseo%2C%20Roma&travelmode=transit"
+        move:
+          mode: "walk_or_transit"
+          estimated_duration_min: 20
+        description: "Salida con margen para controles. A primera hora hay menos aglomeración."
+      - step_id: "D2-S1"
+        time:
+          start: "08:30"
+          end: "10:00"
+        title: "Coliseo (interior) — SLOT RECOMENDADO"
+        ticketed: true
+        ticket:
+          name: "24h Colosseum, Roman Forum and Palatine"
+          provider: "Parco archeologico del Colosseo (oficial)"
+          buy_url: "https://www.google.com/maps/search/?api=1&query=ticketing.colosseo.it"
+          slot: "2026-03-05T08:30:00"
+          notes:
+            - "Compra con hora de entrada al Coliseo; el resto (Foro/Palatino) se usa dentro de la validez del ticket."
+        location:
+          name: "Colosseo"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Colosseo%2C%20Roma"
+        description: "Entrar a primera hora reduce colas y densidad. Enfócate en anillo superior + vistas generales."
+      - step_id: "D2-S2"
+        time:
+          start: "10:00"
+          end: "12:30"
+        title: "Foro Romano + Palatino"
+        ticketed: true
+        location:
+          name: "Roman Forum / Palatine Hill"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Roman%20Forum%2C%20Rome"
+        move:
+          mode: "walk"
+          estimated_duration_min: 10
+        description: "Paseo entre ruinas del centro político y social de Roma. El Palatino suma vistas y contexto imperial."
+      - step_id: "D2-S3"
+        time:
+          start: "12:30"
+          end: "13:30"
+        title: "Comida en Monti (cerca del hotel)"
+        from:
+          name: "Zona Foro/Coliseo"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Roman%20Forum%2C%20Rome"
+        to:
+          name: "Rione Monti"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Rione%20Monti%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Roman%20Forum%2C%20Rome&destination=Rione%20Monti%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 18
+        description: "Barrio con calles bonitas y opciones de comida sin alejarte del eje Coliseo–Vía Cavour."
+      - step_id: "D2-S4"
+        time:
+          start: "13:45"
+          end: "14:30"
+        title: "Basílica San Clemente (capas históricas)"
+        from:
+          name: "Monti"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Rione%20Monti%2C%20Roma"
+        to:
+          name: "Basilica di San Clemente"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Basilica%20di%20San%20Clemente%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Rione%20Monti%2C%20Roma&destination=Basilica%20di%20San%20Clemente%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 18
+        description: "Una de las visitas más 'wow' por capas: iglesia + niveles inferiores con historia antigua."
+      - step_id: "D2-S5"
+        time:
+          start: "14:30"
+          end: "15:10"
+        title: "San Pietro in Vincoli (Moisés de Miguel Ángel)"
+        from:
+          name: "San Clemente"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Basilica%20di%20San%20Clemente%2C%20Roma"
+        to:
+          name: "San Pietro in Vincoli"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=San%20Pietro%20in%20Vincoli%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Basilica%20di%20San%20Clemente%2C%20Roma&destination=San%20Pietro%20in%20Vincoli%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 16
+        description: "Visita corta pero potente: escultura icónica y un interior con mucha historia."
+      - step_id: "D2-S6"
+        time:
+          start: "15:10"
+          end: "15:35"
+        title: "Subida al Campidoglio + Roca Tarpeya"
+        from:
+          name: "San Pietro in Vincoli"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=San%20Pietro%20in%20Vincoli%2C%20Roma"
+        to:
+          name: "Piazza del Campidoglio"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20del%20Campidoglio%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=San%20Pietro%20in%20Vincoli%2C%20Roma&destination=Piazza%20del%20Campidoglio%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 18
+        poi_nearby:
+          - name: "Roca Tarpeya (Tarpeian Rock)"
+            maps:
+              place: "https://www.google.com/maps/search/?api=1&query=Tarpeian%20Rock%2C%20Rome"
+              directions_walk_from_campidoglio: "https://www.google.com/maps/dir/?api=1&origin=Piazza%20del%20Campidoglio%2C%20Roma&destination=Tarpeian%20Rock%2C%20Rome&travelmode=walking"
+        description: "Miradores al Foro + el punto histórico de la Roca Tarpeya a pocos minutos."
+      - step_id: "D2-S7"
+        time:
+          start: "15:35"
+          end: "17:45"
+        title: "Museos Capitolinos (opcional recomendado)"
+        ticketed: optional
+        location:
+          name: "Musei Capitolini"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Musei%20Capitolini%2C%20Roma"
+        description: "Perfectos para cerrar el día clásico: escultura, historia y narrativa imperial con vistas al Foro."
+      - step_id: "D2-S8"
+        time:
+          start: "17:45"
+          end: "19:30"
+        title: "Teatro de Marcelo + Gueto judío + Ponte Fabricio (Isla Tiberina)"
+        from:
+          name: "Campidoglio"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20del%20Campidoglio%2C%20Roma"
+        to:
+          name: "Ghetto Ebraico / Ponte Fabricio"
+          maps:
+            teatro_marcello: "https://www.google.com/maps/search/?api=1&query=Theatre%20of%20Marcellus%2C%20Rome"
+            jewish_ghetto: "https://www.google.com/maps/search/?api=1&query=Jewish%20Ghetto%2C%20Rome"
+            ponte_fabricio: "https://www.google.com/maps/search/?api=1&query=Ponte%20Fabricio%2C%20Rome"
+        move:
+          mode: "walk"
+          estimated_duration_min: 15
+        description: "Zona con historia densa y ambiente auténtico. Buen sitio para aperitivo antes de cruzar a Trastevere."
+      - step_id: "D2-S9"
+        time:
+          start: "19:30"
+          end: "22:30"
+        title: "Trastevere (cena) + opcional mirador Gianicolo"
+        from:
+          name: "Isla Tiberina"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Isola%20Tiberina%2C%20Roma"
+        to:
+          name: "Trastevere"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Trastevere%2C%20Rome"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Isola%20Tiberina%2C%20Roma&destination=Trastevere%2C%20Rome&travelmode=walking"
+            optional_gianicolo: "https://www.google.com/maps/search/?api=1&query=Piazzale%20Giuseppe%20Garibaldi%20Gianicolo%2C%20Roma"
+        move:
+          mode: "walk"
+          estimated_duration_min: 12
+        description: "Barrio con vida nocturna y calles con encanto. Si hay energía, el Gianicolo da un cierre con vistas."
+  - day_id: "D3"
+    date: "2026-03-06"
+    label: "Borghese (aforo) + paseo fino + Panteón interior + Sant'Angelo"
+    steps:
+      - step_id: "D3-S0"
+        time:
+          start: "08:10"
+          end: "08:55"
+        title: "Traslado a Galleria Borghese"
+        from:
+          name: "Domus Vitra (Hotel)"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma"
+        to:
+          name: "Galleria Borghese"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Galleria%20Borghese%2C%20Rome"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma&destination=Galleria%20Borghese%2C%20Rome&travelmode=walking"
+            directions_transit: "https://www.google.com/maps/dir/?api=1&origin=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma&destination=Galleria%20Borghese%2C%20Rome&travelmode=transit"
+        move:
+          mode: "walk_or_transit"
+          estimated_duration_min: 45
+        description: "Llega con margen para control de entrada; el slot es estricto."
+      - step_id: "D3-S1"
+        time:
+          start: "09:00"
+          end: "11:00"
+        title: "Galleria Borghese — SLOT RECOMENDADO"
+        ticketed: true
+        ticket:
+          name: "Galleria Borghese timed entry"
+          provider: "Galleria Borghese (oficial)"
+          buy_url: "https://www.google.com/maps/search/?api=1&query=Galleria%20Borghese%20tickets"
+          slot: "2026-03-06T09:00:00"
+          notes:
+            - "Acceso por turnos (2h). Reserva obligatoria."
+        location:
+          name: "Galleria Borghese"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Galleria%20Borghese%2C%20Rome"
+        description: "Una de las mejores colecciones para una mañana compacta: Bernini/Caravaggio y salas top sin masificación si entras temprano."
+      - step_id: "D3-S2"
+        time:
+          start: "11:00"
+          end: "12:00"
+        title: "Villa Borghese + Terrazza del Pincio + Piazza del Popolo"
+        from:
+          name: "Galleria Borghese"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Galleria%20Borghese%2C%20Rome"
+        to:
+          name: "Piazza del Popolo"
+          maps:
+            pincio: "https://www.google.com/maps/search/?api=1&query=Terrazza%20del%20Pincio%2C%20Roma"
+            popolo: "https://www.google.com/maps/search/?api=1&query=Piazza%20del%20Popolo%2C%20Roma"
+        move:
+          mode: "walk"
+          estimated_duration_min: 30
+        description: "Mirador clásico sobre Roma y bajada suave a una de las plazas más elegantes."
+      - step_id: "D3-S3"
+        time:
+          start: "12:00"
+          end: "14:00"
+        title: "Plaza de España + Via dei Condotti + comida centro"
+        location:
+          name: "Spanish Steps / Via dei Condotti"
+          maps:
+            spagna: "https://www.google.com/maps/search/?api=1&query=Spanish%20Steps%2C%20Rome"
+            condotti: "https://www.google.com/maps/search/?api=1&query=Via%20dei%20Condotti%2C%20Roma"
+        description: "Paseo urbano fino (shopping/arquitectura) y comida por el centro sin prisas."
+      - step_id: "D3-S4"
+        time:
+          start: "14:30"
+          end: "15:15"
+        title: "Panteón (interior) — SLOT RECOMENDADO"
+        ticketed: true
+        ticket:
+          name: "Pantheon entry"
+          provider: "Musei Italiani (oficial)"
+          buy_url: "https://www.google.com/maps/search/?api=1&query=Musei%20Italiani%20Pantheon%20ticket"
+          slot: "2026-03-06T14:30:00"
+          notes:
+            - "Ticket oficial (5€). Ideal reservar franja para evitar colas."
+        location:
+          name: "Pantheon"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Pantheon%2C%20Rome"
+        description: "Obra maestra de ingeniería romana. Interior impresionante por cúpula y óculo; visita eficiente si vas con hora."
+      - step_id: "D3-S5"
+        time:
+          start: "15:15"
+          end: "18:15"
+        title: "Castel Sant'Angelo + paseo por el Tíber (opcional interior)"
+        from:
+          name: "Pantheon"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Pantheon%2C%20Rome"
+        to:
+          name: "Castel Sant'Angelo"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Castel%20Sant%27Angelo%2C%20Rome"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Pantheon%2C%20Rome&destination=Castel%20Sant%27Angelo%2C%20Rome&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 20
+        ticketed:
+          optional: true
+          notes:
+            - "Si entras, compra slot online para evitar cola; si no, el exterior y el puente ya merecen."
+        description: "Fortaleza icónica y uno de los mejores paseos al atardecer. Buen cierre antes de cena en el centro."
+      - step_id: "D3-S6"
+        time:
+          start: "20:00"
+          end: "22:30"
+        title: "Cena libre (Navona / Campo de' Fiori / Trastevere repeat)"
+        location:
+          name: "Cena libre"
+          maps:
+            navona: "https://www.google.com/maps/search/?api=1&query=Piazza%20Navona%2C%20Roma"
+            campo_de_fiori: "https://www.google.com/maps/search/?api=1&query=Campo%20de%27%20Fiori%2C%20Roma"
+            trastevere: "https://www.google.com/maps/search/?api=1&query=Trastevere%2C%20Rome"
+        description: "Elige según energía. Centro histórico de noche suele ser un highlight del viaje."
+  - day_id: "D4"
+    date: "2026-03-07"
+    label: "Caracalla + Aventino + regreso a por maletas + salida 15:15"
+    steps:
+      - step_id: "D4-S0"
+        time:
+          start: "08:30"
+          end: "09:00"
+        title: "Desayuno + check-out logístico"
+        location:
+          name: "Domus Vitra (Hotel)"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma"
+        description: "Deja maletas en consigna del hotel para moverte ligero."
+      - step_id: "D4-S1"
+        time:
+          start: "09:00"
+          end: "09:30"
+        title: "Traslado a Termas de Caracalla"
+        from:
+          name: "Domus Vitra (Hotel)"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma"
+        to:
+          name: "Terme di Caracalla"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Baths%20of%20Caracalla%2C%20Rome"
+            directions_transit: "https://www.google.com/maps/dir/?api=1&origin=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma&destination=Baths%20of%20Caracalla%2C%20Rome&travelmode=transit"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma&destination=Baths%20of%20Caracalla%2C%20Rome&travelmode=walking"
+        move:
+          mode: "transit_preferred"
+          estimated_duration_min: 25
+        description: "Traslado corto. Las termas suelen ser más tranquilas que los super-top del centro."
+      - step_id: "D4-S2"
+        time:
+          start: "09:30"
+          end: "11:00"
+        title: "Termas de Caracalla (visita)"
+        ticketed:
+          optional: true
+          notes:
+            - "Normalmente no se agota como Coliseo/Borghese, pero online ahorra cola."
+        location:
+          name: "Terme di Caracalla"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Baths%20of%20Caracalla%2C%20Rome"
+        description: "Ruinas gigantescas y fáciles de recorrer. Buen contraste con el centro monumental."
+      - step_id: "D4-S3"
+        time:
+          start: "11:00"
+          end: "12:10"
+        title: "Aventino: Giardino degli Aranci + Keyhole"
+        from:
+          name: "Terme di Caracalla"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Baths%20of%20Caracalla%2C%20Rome"
+        to:
+          name: "Giardino degli Aranci"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Giardino%20degli%20Aranci%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Baths%20of%20Caracalla%2C%20Rome&destination=Giardino%20degli%20Aranci%2C%20Roma&travelmode=walking"
+            keyhole: "https://www.google.com/maps/search/?api=1&query=Aventine%20Keyhole%20Rome"
+        move:
+          mode: "walk"
+          estimated_duration_min: 25
+        description: "Miradores con vibe muy romano. El Keyhole es un momento corto pero memorable."
+      - step_id: "D4-S4"
+        time:
+          start: "12:10"
+          end: "13:15"
+        title: "Regreso al hotel + recoger maletas + salida"
+        from:
+          name: "Aventino"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Giardino%20degli%20Aranci%2C%20Roma"
+        to:
+          name: "Domus Vitra (Hotel)"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%2000184%20Roma"
+            directions_transit: "https://www.google.com/maps/dir/?api=1&origin=Giardino%20degli%20Aranci%2C%20Roma&destination=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma&travelmode=transit"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Giardino%20degli%20Aranci%2C%20Roma&destination=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma&travelmode=walking"
+        move:
+          mode: "transit_or_taxi"
+          estimated_duration_min: 30
+        description: "Cierra el viaje con margen. Objetivo: salir del hotel ~13:00 para llegar bien a las 15:15."
+
+tickets_to_buy:
+  - id: "T1"
+    name: "Colosseum + Roman Forum + Palatine (24h)"
+    must_buy: true
+    date: "2026-03-05"
+    recommended_slot_local: "08:30"
+    duration_block: "08:30-12:30"
+    buy_official:
+      website_hint: "Parco archeologico del Colosseo (ticketing oficial)"
+      maps_search: "https://www.google.com/maps/search/?api=1&query=ticketing.colosseo.it"
+    used_in_steps: ["D2-S1", "D2-S2"]
+    reason: "Aforo y controles; primera hora = menos gente y mejor experiencia."
+  - id: "T2"
+    name: "Galleria Borghese (timed entry)"
+    must_buy: true
+    date: "2026-03-06"
+    recommended_slot_local: "09:00"
+    duration_block: "09:00-11:00"
+    buy_official:
+      website_hint: "Galleria Borghese (reserva obligatoria)"
+      maps_search: "https://www.google.com/maps/search/?api=1&query=Galleria%20Borghese%20official%20tickets"
+    used_in_steps: ["D3-S1"]
+    reason: "Acceso por turnos; se agota y el slot temprano va más fluido."
+  - id: "T3"
+    name: "Pantheon interior entry"
+    must_buy: true
+    date: "2026-03-06"
+    recommended_slot_local: "14:30"
+    duration_block: "14:30-15:15"
+    buy_official:
+      website_hint: "Musei Italiani (ticket oficial)"
+      maps_search: "https://www.google.com/maps/search/?api=1&query=Musei%20Italiani%20Pantheon%20biglietto"
+    used_in_steps: ["D3-S4"]
+    reason: "Evita colas y asegura entrada en una franja perfecta tras Borghese + comida."
+  - id: "T4"
+    name: "Musei Capitolini"
+    must_buy: false
+    optional: true
+    date: "2026-03-05"
+    recommended_slot_local: "15:35"
+    duration_block: "15:35-17:45"
+    buy_official:
+      maps_search: "https://www.google.com/maps/search/?api=1&query=Musei%20Capitolini%20tickets"
+    used_in_steps: ["D2-S7"]
+    reason: "Muy buen cierre del día clásico (y encaja perfecto con Campidoglio/Roca Tarpeya)."
+  - id: "T5"
+    name: "Terme di Caracalla"
+    must_buy: false
+    optional: true
+    date: "2026-03-07"
+    recommended_slot_local: "09:30"
+    duration_block: "09:30-11:00"
+    buy_official:
+      maps_search: "https://www.google.com/maps/search/?api=1&query=Baths%20of%20Caracalla%20tickets"
+    used_in_steps: ["D4-S2"]
+    reason: "Normalmente no se agota, pero online te deja entrar directo si hay cola."
