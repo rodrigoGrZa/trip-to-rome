@@ -20,6 +20,7 @@ export function flattenTimeline(days: TripDay[]): TimelineStep[] {
       const startAt = combineDateAndTime(day.date, step.time.start);
       const endAt = combineDateAndTime(day.date, step.time.end);
       const target = resolvePrimaryPlace(step.location, step.to, step.from);
+      const destination = step.to ?? step.location ?? step.from;
 
       return {
         ...step,
@@ -32,7 +33,8 @@ export function flattenTimeline(days: TripDay[]): TimelineStep[] {
         locationLabel: target?.name ?? target?.address ?? step.title,
         locationQuery: getPlaceSearchQuery(target),
         mapsPlace: getBestPlaceUrl(target?.maps),
-        directionsUrl: getDirectionsUrl(step.move?.mode, step.to?.maps),
+        directionsUrl: getDirectionsUrl(step.move?.mode, step.from, destination),
+        narrative: step.history ?? step.description ?? '',
       };
     }),
   );
@@ -149,6 +151,37 @@ export function getTripWindow(data: TripData) {
   };
 }
 
+export function getInitialHiddenDayIds(steps: TimelineStep[], now: Date) {
+  if (steps.length === 0) {
+    return [];
+  }
+
+  const dayIds = Array.from(new Set(steps.map((step) => step.dayId)));
+  const firstStep = steps[0];
+  const lastStep = steps.at(-1);
+
+  if (!firstStep || !lastStep) {
+    return [];
+  }
+
+  if (now < firstStep.startAt) {
+    return dayIds.filter((dayId) => dayId !== firstStep.dayId);
+  }
+
+  if (now > lastStep.endAt) {
+    return [];
+  }
+
+  const currentDate = toDateKey(now);
+  const currentDayId = steps.find((step) => step.date === currentDate)?.dayId;
+
+  if (!currentDayId) {
+    return dayIds.filter((dayId) => dayId !== firstStep.dayId);
+  }
+
+  return dayIds.filter((dayId) => dayId !== currentDayId);
+}
+
 function resolvePrimaryPlace(...places: Array<PlaceRef | undefined>) {
   return places.find(Boolean);
 }
@@ -161,20 +194,39 @@ function getBestPlaceUrl(maps?: MapsCollection) {
   return maps.place ?? Object.values(maps)[0] ?? null;
 }
 
-function getDirectionsUrl(mode: TravelMode | undefined, maps?: MapsCollection) {
-  if (!maps) {
-    return null;
+function getDirectionsUrl(mode: TravelMode | undefined, from?: PlaceRef, to?: PlaceRef) {
+  const maps = to?.maps;
+  const explicit =
+    maps && (mode?.includes('walk') ? maps.directions_walk : mode?.includes('transit') ? maps.directions_transit : null);
+
+  if (explicit) {
+    return explicit;
   }
 
-  if (mode?.includes('walk') && maps.directions_walk) {
-    return maps.directions_walk;
+  if (maps?.directions_walk || maps?.directions_transit) {
+    return maps.directions_walk ?? maps.directions_transit ?? getBestPlaceUrl(maps);
   }
 
-  if (mode?.includes('transit') && maps.directions_transit) {
-    return maps.directions_transit;
+  const destination = getPlaceSearchQuery(to);
+  if (!destination) {
+    return maps ? getBestPlaceUrl(maps) : null;
   }
 
-  return maps.directions_walk ?? maps.directions_transit ?? getBestPlaceUrl(maps);
+  const origin = getPlaceSearchQuery(from);
+  const url = new URL('https://www.google.com/maps/dir/');
+  url.searchParams.set('api', '1');
+  if (origin) {
+    url.searchParams.set('origin', origin);
+  }
+  url.searchParams.set('destination', destination);
+
+  if (mode?.includes('walk')) {
+    url.searchParams.set('travelmode', 'walking');
+  } else if (mode?.includes('transit')) {
+    url.searchParams.set('travelmode', 'transit');
+  }
+
+  return url.toString();
 }
 
 export function getPlaceSearchQuery(place?: PlaceRef | null): string | null {
@@ -233,4 +285,11 @@ function extractGoogleQuery(maps: MapsCollection) {
   }
 
   return null;
+}
+
+function toDateKey(value: Date) {
+  const year = value.getFullYear();
+  const month = `${value.getMonth() + 1}`.padStart(2, '0');
+  const day = `${value.getDate()}`.padStart(2, '0');
+  return `${year}-${month}-${day}`;
 }

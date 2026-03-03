@@ -23,7 +23,7 @@ trip:
 days:
   - day_id: "D1"
     date: "2026-03-04"
-    label: "Llegada + Roma cerca del hotel (sin tickets)"
+    label: "Llegada + Santa Maria Maggiore + zona norte (Barberini/Spagna/Popolo) + Panteon de noche"
     steps:
       - step_id: "D1-S0"
         time:
@@ -31,177 +31,285 @@ days:
           end: "15:30"
         title: "Llegada + traslado + check-in"
         from:
-          name: "Arrivals (FCO/Ciampino/Termini según tu ruta)"
-          maps_hint: "Define tu punto de llegada en la app"
+          name: "Arrivals (FCO/Ciampino/Termini segun tu ruta)"
         to:
           name: "Domus Vitra (Hotel)"
           address: "Via Cavour, 275, 00184 Roma RM, Italia"
           maps:
-            place: "https://www.google.com/maps/search/?api=1&query=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma"
+            place: "https://www.google.com/maps/search/?api=1&query=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%2000184%20Roma"
+            directions_transit: "https://www.google.com/maps/dir/?api=1&destination=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%2000184%20Roma&travelmode=transit"
         move:
           mode: "transit_or_taxi"
           estimated_duration_min: 45
-        description: "Bloque flexible para llegada, transporte y acomodarte."
+        history: "Primer contacto con el barrio Monti y Esquilino, una zona historica entre Termini y el eje imperial."
+        food:
+          slot: false
+
       - step_id: "D1-S1"
         time:
-          start: "16:00"
-          end: "16:45"
-        title: "Basílica de Santa Maria Maggiore"
+          start: "15:30"
+          end: "16:20"
+        title: "Comida en Monti (cerca del hotel)"
         from:
           name: "Domus Vitra (Hotel)"
           maps:
-            place: "https://www.google.com/maps/search/?api=1&query=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma"
+            place: "https://www.google.com/maps/search/?api=1&query=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%2000184%20Roma"
+        to:
+          name: "Rione Monti (zona Via Urbana / Piazza della Madonna dei Monti)"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Rione%20Monti%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma&destination=Rione%20Monti%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 10
+        history: "Monti fue un barrio popular historico y hoy es una zona muy caminable para comer rapido y arrancar con energia."
+        food:
+          slot: true
+          recommendations_nearby:
+            - "La Carbonara (Monti) - pasta romana clasica"
+            - "Ai Tre Scalini (Monti) - aperitivo, tabla y vinos"
+            - "Trattoria Monti - cocina romana y casera"
+
+      - step_id: "D1-S2"
+        time:
+          start: "16:25"
+          end: "17:10"
+        title: "Basilica de Santa Maria Maggiore"
+        from:
+          name: "Rione Monti"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Rione%20Monti%2C%20Roma"
         to:
           name: "Basilica di Santa Maria Maggiore"
           address: "Piazza di Santa Maria Maggiore, Roma"
           maps:
             place: "https://www.google.com/maps/search/?api=1&query=Basilica%20di%20Santa%20Maria%20Maggiore%2C%20Roma"
-            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma&destination=Basilica%20di%20Santa%20Maria%20Maggiore%2C%20Roma&travelmode=walking"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Rione%20Monti%2C%20Roma&destination=Basilica%20di%20Santa%20Maria%20Maggiore%2C%20Roma&travelmode=walking"
         move:
           mode: "walk"
-          estimated_duration_min: 12
-        description: "Una de las grandes basílicas de Roma. Perfecta para empezar cerca del hotel y entrar en modo 'Roma antigua'."
-      - step_id: "D1-S2"
+          estimated_duration_min: 15
+        history: "Una de las cuatro basilicas papales mayores de Roma, famosa por su tradicion antigua y sus mosaicos."
+        food:
+          slot: false
+
+      - step_id: "D1-S3"
         time:
-          start: "16:45"
-          end: "17:05"
-        title: "Paseo hacia el Coliseo (exterior)"
+          start: "17:10"
+          end: "17:35"
+        title: "Paseo a Piazza Barberini"
         from:
           name: "Santa Maria Maggiore"
           maps:
             place: "https://www.google.com/maps/search/?api=1&query=Basilica%20di%20Santa%20Maria%20Maggiore%2C%20Roma"
         to:
-          name: "Colosseo (exterior)"
-          address: "Piazza del Colosseo, Roma"
+          name: "Piazza Barberini"
           maps:
-            place: "https://www.google.com/maps/search/?api=1&query=Colosseo%2C%20Roma"
-            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Basilica%20di%20Santa%20Maria%20Maggiore%2C%20Roma&destination=Colosseo%2C%20Roma&travelmode=walking"
+            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20Barberini%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Basilica%20di%20Santa%20Maria%20Maggiore%2C%20Roma&destination=Piazza%20Barberini%2C%20Roma&travelmode=walking"
         move:
           mode: "walk"
           estimated_duration_min: 20
-        description: "Bajada agradable por zona Monti/Fori. Primer impacto del Coliseo sin necesidad de entrada."
-      - step_id: "D1-S3"
-        time:
-          start: "17:05"
-          end: "18:00"
-        title: "Coliseo + Arco de Constantino + Via dei Fori Imperiali (exterior)"
-        from:
-          name: "Colosseo"
-          maps:
-            place: "https://www.google.com/maps/search/?api=1&query=Colosseo%2C%20Roma"
-        to:
-          name: "Via dei Fori Imperiali (paseo)"
-          address: "Via dei Fori Imperiali, Roma"
-          maps:
-            place: "https://www.google.com/maps/search/?api=1&query=Via%20dei%20Fori%20Imperiali%2C%20Roma"
-        move:
-          mode: "walk"
-          estimated_duration_min: 0
-        description: "Paseo monumental entre ruinas imperiales. Sin colas: sólo disfrutar vistas y ambiente."
+        history: "Conexion hacia la Roma barroca y de grandes avenidas, distinta a la Roma imperial del dia 2."
+        food:
+          slot: false
+
       - step_id: "D1-S4"
         time:
-          start: "18:00"
-          end: "18:20"
-        title: "Camino a Piazza Venezia"
+          start: "17:35"
+          end: "17:55"
+        title: "Fontana del Tritone (Barberini)"
         from:
-          name: "Via dei Fori Imperiali"
+          name: "Piazza Barberini"
           maps:
-            place: "https://www.google.com/maps/search/?api=1&query=Via%20dei%20Fori%20Imperiali%2C%20Roma"
+            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20Barberini%2C%20Roma"
         to:
-          name: "Piazza Venezia"
-          address: "Piazza Venezia, Roma"
+          name: "Fontana del Tritone"
           maps:
-            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20Venezia%2C%20Roma"
-            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Via%20dei%20Fori%20Imperiali%2C%20Roma&destination=Piazza%20Venezia%2C%20Roma&travelmode=walking"
+            place: "https://www.google.com/maps/search/?api=1&query=Fontana%20del%20Tritone%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Piazza%20Barberini%2C%20Roma&destination=Fontana%20del%20Tritone%2C%20Roma&travelmode=walking"
         move:
           mode: "walk"
-          estimated_duration_min: 18
-        description: "Tramo corto para conectar con el corazón del centro histórico."
+          estimated_duration_min: 3
+        history: "Obra barroca de Bernini, simbolo del poder y la estetica de la Roma papal del siglo XVII."
+        food:
+          slot: false
+
       - step_id: "D1-S5"
         time:
-          start: "18:20"
-          end: "19:10"
-        title: "Campidoglio + miradores al Foro + Roca Tarpeya (cerca)"
+          start: "17:55"
+          end: "18:20"
+        title: "Paseo a Plaza de Espana (Spagna)"
         from:
-          name: "Piazza Venezia"
+          name: "Barberini"
           maps:
-            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20Venezia%2C%20Roma"
+            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20Barberini%2C%20Roma"
         to:
-          name: "Piazza del Campidoglio"
-          address: "Piazza del Campidoglio, Roma"
+          name: "Spanish Steps (Piazza di Spagna)"
           maps:
-            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20del%20Campidoglio%2C%20Roma"
-            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Piazza%20Venezia%2C%20Roma&destination=Piazza%20del%20Campidoglio%2C%20Roma&travelmode=walking"
-        move:
-          mode: "walk"
-          estimated_duration_min: 8
-        poi_nearby:
-          - name: "Roca Tarpeya (Tarpeian Rock)"
-            maps:
-              place: "https://www.google.com/maps/search/?api=1&query=Tarpeian%20Rock%2C%20Rome"
-              directions_walk_from_campidoglio: "https://www.google.com/maps/dir/?api=1&origin=Piazza%20del%20Campidoglio%2C%20Roma&destination=Tarpeian%20Rock%2C%20Rome&travelmode=walking"
-            note: "Mirador y punto histórico asociado a castigos por traición en la Roma antigua."
-        description: "El Campidoglio es un mirador brutal al Foro. A pocos pasos tienes la Roca Tarpeya para ese punto histórico concreto."
-      - step_id: "D1-S6"
-        time:
-          start: "19:10"
-          end: "19:35"
-        title: "Camino a Fontana di Trevi"
-        from:
-          name: "Campidoglio"
-          maps:
-            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20del%20Campidoglio%2C%20Roma"
-        to:
-          name: "Fontana di Trevi"
-          address: "Piazza di Trevi, Roma"
-          maps:
-            place: "https://www.google.com/maps/search/?api=1&query=Trevi%20Fountain%2C%20Rome"
-            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Piazza%20del%20Campidoglio%2C%20Roma&destination=Trevi%20Fountain%2C%20Rome&travelmode=walking"
-        move:
-          mode: "walk"
-          estimated_duration_min: 23
-        description: "Clásico imprescindible; de noche suele tener un ambiente muy bueno."
-      - step_id: "D1-S7"
-        time:
-          start: "19:35"
-          end: "20:20"
-        title: "Trevi + paseo hacia el Panteón"
-        from:
-          name: "Fontana di Trevi"
-          maps:
-            place: "https://www.google.com/maps/search/?api=1&query=Trevi%20Fountain%2C%20Rome"
-        to:
-          name: "Pantheon (exterior)"
-          address: "Piazza della Rotonda, Roma"
-          maps:
-            place: "https://www.google.com/maps/search/?api=1&query=Pantheon%2C%20Rome"
-            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Trevi%20Fountain%2C%20Rome&destination=Pantheon%2C%20Rome&travelmode=walking"
+            place: "https://www.google.com/maps/search/?api=1&query=Spanish%20Steps%2C%20Rome"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Piazza%20Barberini%2C%20Roma&destination=Spanish%20Steps%2C%20Rome&travelmode=walking"
         move:
           mode: "walk"
           estimated_duration_min: 18
-        description: "Paseo por calles icónicas del centro hasta una de las joyas de Roma."
+        history: "Uno de los grandes escenarios urbanos de Roma; conecta la ciudad elegante con el centro historico."
+        food:
+          slot: false
+      - step_id: "D1-S6"
+        time:
+          start: "18:20"
+          end: "18:55"
+        title: "Plaza de Espana + Trinita dei Monti (mirador)"
+        from:
+          name: "Spanish Steps"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Spanish%20Steps%2C%20Rome"
+        to:
+          name: "Trinita dei Monti"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Trinit%C3%A0%20dei%20Monti%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Spanish%20Steps%2C%20Rome&destination=Trinit%C3%A0%20dei%20Monti%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 5
+        history: "Mirador clasico y transicion hacia la Roma de parques y grandes ejes urbanos."
+        food:
+          slot: false
+
+      - step_id: "D1-S7"
+        time:
+          start: "18:55"
+          end: "19:20"
+        title: "Paseo a Piazza del Popolo"
+        from:
+          name: "Trinita dei Monti"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Trinit%C3%A0%20dei%20Monti%2C%20Roma"
+        to:
+          name: "Piazza del Popolo"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20del%20Popolo%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Trinit%C3%A0%20dei%20Monti%2C%20Roma&destination=Piazza%20del%20Popolo%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 22
+        history: "Puerta monumental del norte historico de Roma y gran plaza de entrada a la ciudad."
+        food:
+          slot: false
+
       - step_id: "D1-S8"
         time:
-          start: "20:20"
-          end: "22:30"
-        title: "Panteón (exterior noche) + cena Navona / Campo de' Fiori"
+          start: "19:20"
+          end: "19:45"
+        title: "Terrazza del Pincio (mirador sobre la ciudad)"
+        from:
+          name: "Piazza del Popolo"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20del%20Popolo%2C%20Roma"
+        to:
+          name: "Terrazza del Pincio"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Terrazza%20del%20Pincio%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Piazza%20del%20Popolo%2C%20Roma&destination=Terrazza%20del%20Pincio%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 10
+        history: "Mirador iconico sobre el casco historico; gran vista panoramica para cerrar la tarde de la zona norte."
+        food:
+          slot: false
+
+      - step_id: "D1-S9"
+        time:
+          start: "19:45"
+          end: "20:15"
+        title: "Paseo hacia el Panteon (exterior noche)"
+        from:
+          name: "Terrazza del Pincio"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Terrazza%20del%20Pincio%2C%20Roma"
+        to:
+          name: "Pantheon (exterior)"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Pantheon%2C%20Rome"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Terrazza%20del%20Pincio%2C%20Roma&destination=Pantheon%2C%20Rome&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 25
+        history: "El Panteon es uno de los edificios romanos mejor conservados; verlo de noche realza su escala y atmosfera."
+        food:
+          slot: false
+
+      - step_id: "D1-S10"
+        time:
+          start: "20:15"
+          end: "20:50"
+        title: "Panteon (exterior) + Piazza della Rotonda"
         from:
           name: "Pantheon"
           maps:
             place: "https://www.google.com/maps/search/?api=1&query=Pantheon%2C%20Rome"
         to:
+          name: "Piazza della Rotonda"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20della%20Rotonda%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&destination=Piazza%20della%20Rotonda%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 0
+        history: "Templo imperial reconvertido; su presencia nocturna es una experiencia en si misma."
+        food:
+          slot: false
+
+      - step_id: "D1-S11"
+        time:
+          start: "20:50"
+          end: "21:10"
+        title: "Paseo a Fontana di Trevi"
+        from:
+          name: "Pantheon"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Pantheon%2C%20Rome"
+        to:
+          name: "Fontana di Trevi"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Trevi%20Fountain%2C%20Rome"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Pantheon%2C%20Rome&destination=Trevi%20Fountain%2C%20Rome&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 18
+        history: "La gran fuente barroca de Roma; de noche suele tener un ambiente especial."
+        food:
+          slot: false
+
+      - step_id: "D1-S12"
+        time:
+          start: "21:10"
+          end: "22:30"
+        title: "Cena por Piazza Navona / Campo de' Fiori (zona centro)"
+        from:
+          name: "Fontana di Trevi"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Trevi%20Fountain%2C%20Rome"
+        to:
           name: "Zona Piazza Navona / Campo de' Fiori"
           maps:
             navona: "https://www.google.com/maps/search/?api=1&query=Piazza%20Navona%2C%20Roma"
-            campo_de_fiori: "https://www.google.com/maps/search/?api=1&query=Campo%20de%27%20Fiori%2C%20Roma"
-            directions_walk_to_navona: "https://www.google.com/maps/dir/?api=1&origin=Pantheon%2C%20Rome&destination=Piazza%20Navona%2C%20Roma&travelmode=walking"
+            campo: "https://www.google.com/maps/search/?api=1&query=Campo%20de%27%20Fiori%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&destination=Piazza%20Navona%2C%20Roma&travelmode=walking"
+            directions_walk_to_navona: "https://www.google.com/maps/dir/?api=1&origin=Trevi%20Fountain%2C%20Rome&destination=Piazza%20Navona%2C%20Roma&travelmode=walking"
         move:
           mode: "walk"
-          estimated_duration_min: 10
-        description: "Remate perfecto del primer día: plazas con vida, buen ambiente nocturno y cena."
+          estimated_duration_min: 22
+        history: "Navona se asienta sobre el antiguo estadio de Domiciano; Campo de' Fiori es una plaza historica con mucha vida nocturna."
+        food:
+          slot: true
+          recommendations_nearby:
+            - "Da Francesco (zona Navona) - pizza y pasta romana"
+            - "Armando al Pantheon - cocina romana clasica"
+            - "Forno Campo de' Fiori - algo rapido y dulce"
+
   - day_id: "D2"
     date: "2026-03-05"
-    label: "AFORO fuerte: Coliseo + Foro + Palatino + Monti + Capitolio + Trastevere"
+    label: "Roma imperial + Campidoglio/Tarpeya + Gueto + Gianicolo + Cena Trastevere"
     steps:
       - step_id: "D2-S0"
         time:
@@ -221,12 +329,13 @@ days:
         move:
           mode: "walk_or_transit"
           estimated_duration_min: 20
-        description: "Salida con margen para controles. A primera hora hay menos aglomeración."
+        history: "Salida con margen para controles. A primera hora hay menos aglomeracion."
+
       - step_id: "D2-S1"
         time:
           start: "08:30"
           end: "10:00"
-        title: "Coliseo (interior) — SLOT RECOMENDADO"
+        title: "Coliseo (interior) - SLOT RECOMENDADO"
         ticketed: true
         ticket:
           name: "24h Colosseum, Roman Forum and Palatine"
@@ -234,12 +343,14 @@ days:
           buy_url: "https://www.google.com/maps/search/?api=1&query=ticketing.colosseo.it"
           slot: "2026-03-05T08:30:00"
           notes:
-            - "Compra con hora de entrada al Coliseo; el resto (Foro/Palatino) se usa dentro de la validez del ticket."
+            - "Compra con hora de entrada al Coliseo; el resto se usa dentro de la validez del ticket."
         location:
           name: "Colosseo"
           maps:
             place: "https://www.google.com/maps/search/?api=1&query=Colosseo%2C%20Roma"
-        description: "Entrar a primera hora reduce colas y densidad. Enfócate en anillo superior + vistas generales."
+            directions_walk: "https://www.google.com/maps/dir/?api=1&destination=Colosseo%2C%20Roma&travelmode=walking"
+        history: "Entrar a primera hora reduce colas y densidad. Enfocate en anillo superior y vistas generales."
+
       - step_id: "D2-S2"
         time:
           start: "10:00"
@@ -250,10 +361,12 @@ days:
           name: "Roman Forum / Palatine Hill"
           maps:
             place: "https://www.google.com/maps/search/?api=1&query=Roman%20Forum%2C%20Rome"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Colosseo%2C%20Roma&destination=Roman%20Forum%2C%20Rome&travelmode=walking"
         move:
           mode: "walk"
           estimated_duration_min: 10
-        description: "Paseo entre ruinas del centro político y social de Roma. El Palatino suma vistas y contexto imperial."
+        history: "Paseo entre ruinas del centro politico y social de Roma. El Palatino suma vistas y contexto imperial."
+
       - step_id: "D2-S3"
         time:
           start: "12:30"
@@ -271,12 +384,13 @@ days:
         move:
           mode: "walk"
           estimated_duration_min: 18
-        description: "Barrio con calles bonitas y opciones de comida sin alejarte del eje Coliseo–Vía Cavour."
+        history: "Barrio con calles bonitas y opciones de comida sin alejarte del eje Coliseo y Via Cavour."
+
       - step_id: "D2-S4"
         time:
           start: "13:45"
           end: "14:30"
-        title: "Basílica San Clemente (capas históricas)"
+        title: "Basilica San Clemente (capas historicas)"
         from:
           name: "Monti"
           maps:
@@ -289,12 +403,13 @@ days:
         move:
           mode: "walk"
           estimated_duration_min: 18
-        description: "Una de las visitas más 'wow' por capas: iglesia + niveles inferiores con historia antigua."
+        history: "Una visita potente por capas: iglesia y niveles inferiores con historia antigua."
+
       - step_id: "D2-S5"
         time:
           start: "14:30"
           end: "15:10"
-        title: "San Pietro in Vincoli (Moisés de Miguel Ángel)"
+        title: "San Pietro in Vincoli (Moises de Miguel Angel)"
         from:
           name: "San Clemente"
           maps:
@@ -307,12 +422,12 @@ days:
         move:
           mode: "walk"
           estimated_duration_min: 16
-        description: "Visita corta pero potente: escultura icónica y un interior con mucha historia."
+        history: "Visita corta pero potente: escultura iconica y un interior cargado de historia."
       - step_id: "D2-S6"
         time:
-          start: "15:10"
-          end: "15:35"
-        title: "Subida al Campidoglio + Roca Tarpeya"
+          start: "15:20"
+          end: "15:55"
+        title: "Campidoglio + Roca Tarpeya (Tarpeian Rock)"
         from:
           name: "San Pietro in Vincoli"
           maps:
@@ -330,59 +445,147 @@ days:
             maps:
               place: "https://www.google.com/maps/search/?api=1&query=Tarpeian%20Rock%2C%20Rome"
               directions_walk_from_campidoglio: "https://www.google.com/maps/dir/?api=1&origin=Piazza%20del%20Campidoglio%2C%20Roma&destination=Tarpeian%20Rock%2C%20Rome&travelmode=walking"
-        description: "Miradores al Foro + el punto histórico de la Roca Tarpeya a pocos minutos."
+            note: "Punto historico asociado a castigos por traicion en la Roma antigua."
+        history: "El Capitolio fue centro simbolico del poder romano. La Roca Tarpeya recuerda el orden politico de la ciudad."
+
       - step_id: "D2-S7"
         time:
-          start: "15:35"
+          start: "15:55"
           end: "17:45"
-        title: "Museos Capitolinos (opcional recomendado)"
-        ticketed: optional
+        title: "Museos Capitolinos"
+        ticketed: true
         location:
           name: "Musei Capitolini"
           maps:
             place: "https://www.google.com/maps/search/?api=1&query=Musei%20Capitolini%2C%20Roma"
-        description: "Perfectos para cerrar el día clásico: escultura, historia y narrativa imperial con vistas al Foro."
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Piazza%20del%20Campidoglio%2C%20Roma&destination=Musei%20Capitolini%2C%20Roma&travelmode=walking"
+        history: "Escultura, historia y narrativa imperial con vistas al Foro para cerrar el bloque clasico."
+
       - step_id: "D2-S8"
         time:
-          start: "17:45"
-          end: "19:30"
-        title: "Teatro de Marcelo + Gueto judío + Ponte Fabricio (Isla Tiberina)"
+          start: "18:00"
+          end: "18:50"
+        title: "Gueto judio + Portico d'Ottavia + paseo hacia Isla Tiberina"
         from:
           name: "Campidoglio"
           maps:
             place: "https://www.google.com/maps/search/?api=1&query=Piazza%20del%20Campidoglio%2C%20Roma"
         to:
-          name: "Ghetto Ebraico / Ponte Fabricio"
+          name: "Ghetto Ebraico + Portico d'Ottavia"
           maps:
-            teatro_marcello: "https://www.google.com/maps/search/?api=1&query=Theatre%20of%20Marcellus%2C%20Rome"
-            jewish_ghetto: "https://www.google.com/maps/search/?api=1&query=Jewish%20Ghetto%2C%20Rome"
-            ponte_fabricio: "https://www.google.com/maps/search/?api=1&query=Ponte%20Fabricio%2C%20Rome"
+            ghetto: "https://www.google.com/maps/search/?api=1&query=Jewish%20Ghetto%2C%20Rome"
+            portico: "https://www.google.com/maps/search/?api=1&query=Portico%20d%27Ottavia%2C%20Rome"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Piazza%20del%20Campidoglio%2C%20Roma&destination=Portico%20d%27Ottavia%2C%20Rome&travelmode=walking"
         move:
           mode: "walk"
           estimated_duration_min: 15
-        description: "Zona con historia densa y ambiente auténtico. Buen sitio para aperitivo antes de cruzar a Trastevere."
+        history: "El gueto romano nacio en epoca papal y el Portico d'Ottavia mezcla ruina clasica con vida de barrio."
+
       - step_id: "D2-S9"
         time:
-          start: "19:30"
-          end: "22:30"
-        title: "Trastevere (cena) + opcional mirador Gianicolo"
+          start: "18:50"
+          end: "19:10"
+        title: "Isla Tiberina + Ponte Fabricio (cruce hacia Trastevere)"
         from:
-          name: "Isla Tiberina"
+          name: "Portico d'Ottavia"
           maps:
-            place: "https://www.google.com/maps/search/?api=1&query=Isola%20Tiberina%2C%20Roma"
+            place: "https://www.google.com/maps/search/?api=1&query=Portico%20d%27Ottavia%2C%20Rome"
         to:
+          name: "Isola Tiberina + Ponte Fabricio"
+          maps:
+            isola: "https://www.google.com/maps/search/?api=1&query=Isola%20Tiberina%2C%20Roma"
+            ponte: "https://www.google.com/maps/search/?api=1&query=Ponte%20Fabricio%2C%20Rome"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Portico%20d%27Ottavia%2C%20Rome&destination=Isola%20Tiberina%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 10
+        history: "Ponte Fabricio es uno de los puentes romanos mas antiguos conservados y la isla fue un punto historico de transito y curacion."
+
+      - step_id: "D2-S10"
+        time:
+          start: "19:10"
+          end: "19:45"
+        title: "Subida al mirador Gianicolo (Piazzale Garibaldi)"
+        from:
+          name: "Trastevere (zona Piazza Santa Maria in Trastevere)"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20Santa%20Maria%20in%20Trastevere%2C%20Roma"
+        to:
+          name: "Piazzale Giuseppe Garibaldi (Gianicolo)"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Piazzale%20Giuseppe%20Garibaldi%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Piazza%20Santa%20Maria%20in%20Trastevere%2C%20Roma&destination=Piazzale%20Giuseppe%20Garibaldi%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 30
+        history: "El Gianicolo ofrece una de las panoramicas mas famosas de Roma y un gran cierre visual del dia."
+
+      - step_id: "D2-S11"
+        time:
+          start: "19:45"
+          end: "20:10"
+        title: "Mirador Gianicolo (panoramica) + fotos"
+        from:
+          name: "Piazzale Giuseppe Garibaldi"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Piazzale%20Giuseppe%20Garibaldi%2C%20Roma"
+        to:
+          name: "Piazzale Giuseppe Garibaldi"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Piazzale%20Giuseppe%20Garibaldi%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&destination=Piazzale%20Giuseppe%20Garibaldi%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 0
+        history: "Momento de vista total de la ciudad para ubicar mentalmente Foros, centro historico y Tiber."
+
+      - step_id: "D2-S12"
+        time:
+          start: "20:10"
+          end: "20:35"
+        title: "Bajada a Trastevere"
+        from:
+          name: "Gianicolo"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Piazzale%20Giuseppe%20Garibaldi%2C%20Roma"
+        to:
+          name: "Trastevere (zona Piazza Santa Maria in Trastevere)"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20Santa%20Maria%20in%20Trastevere%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Piazzale%20Giuseppe%20Garibaldi%2C%20Roma&destination=Piazza%20Santa%20Maria%20in%20Trastevere%2C%20Roma&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 25
+        history: "Descenso hacia el barrio mas vivo de la noche romana, con calles medievales y plazas con ambiente."
+
+      - step_id: "D2-S13"
+        time:
+          start: "20:35"
+          end: "22:30"
+        title: "Cena en Trastevere"
+        from:
           name: "Trastevere"
           maps:
             place: "https://www.google.com/maps/search/?api=1&query=Trastevere%2C%20Rome"
-            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Isola%20Tiberina%2C%20Roma&destination=Trastevere%2C%20Rome&travelmode=walking"
-            optional_gianicolo: "https://www.google.com/maps/search/?api=1&query=Piazzale%20Giuseppe%20Garibaldi%20Gianicolo%2C%20Roma"
+        to:
+          name: "Trastevere (zona cena)"
+          maps:
+            place: "https://www.google.com/maps/search/?api=1&query=Trastevere%2C%20Rome"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Piazza%20Santa%20Maria%20in%20Trastevere%2C%20Roma&destination=Trastevere%2C%20Rome&travelmode=walking"
         move:
           mode: "walk"
-          estimated_duration_min: 12
-        description: "Barrio con vida nocturna y calles con encanto. Si hay energía, el Gianicolo da un cierre con vistas."
+          estimated_duration_min: 0
+        history: "Trastevere conserva un trazado de calles antiguo y un ambiente de barrio que contrasta con la Roma monumental."
+        food:
+          slot: true
+          recommendations_nearby:
+            - "Da Enzo al 29 - cocina romana"
+            - "Osteria der Belli - pasta y platos romanos"
+            - "Suppli Roma (Trastevere) - cena informal rapida"
+
   - day_id: "D3"
     date: "2026-03-06"
-    label: "Borghese (aforo) + paseo fino + Panteón interior + Sant'Angelo"
+    label: "Borghese (aforo) + paseo por Popolo/Pincio + Panteon interior (dia) + Castel Sant'Angelo"
     steps:
       - step_id: "D3-S0"
         time:
@@ -402,12 +605,13 @@ days:
         move:
           mode: "walk_or_transit"
           estimated_duration_min: 45
-        description: "Llega con margen para control de entrada; el slot es estricto."
+        history: "Llega con margen para control de entrada; el slot es estricto."
+
       - step_id: "D3-S1"
         time:
           start: "09:00"
           end: "11:00"
-        title: "Galleria Borghese — SLOT RECOMENDADO"
+        title: "Galleria Borghese - SLOT RECOMENDADO"
         ticketed: true
         ticket:
           name: "Galleria Borghese timed entry"
@@ -420,7 +624,9 @@ days:
           name: "Galleria Borghese"
           maps:
             place: "https://www.google.com/maps/search/?api=1&query=Galleria%20Borghese%2C%20Rome"
-        description: "Una de las mejores colecciones para una mañana compacta: Bernini/Caravaggio y salas top sin masificación si entras temprano."
+            directions_walk: "https://www.google.com/maps/dir/?api=1&destination=Galleria%20Borghese%2C%20Rome&travelmode=walking"
+        history: "Una de las mejores colecciones para una manana compacta: Bernini, Caravaggio y salas top sin masificacion."
+
       - step_id: "D3-S2"
         time:
           start: "11:00"
@@ -435,44 +641,60 @@ days:
           maps:
             pincio: "https://www.google.com/maps/search/?api=1&query=Terrazza%20del%20Pincio%2C%20Roma"
             popolo: "https://www.google.com/maps/search/?api=1&query=Piazza%20del%20Popolo%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Galleria%20Borghese%2C%20Rome&destination=Terrazza%20del%20Pincio%2C%20Roma&travelmode=walking"
         move:
           mode: "walk"
           estimated_duration_min: 30
-        description: "Mirador clásico sobre Roma y bajada suave a una de las plazas más elegantes."
+        history: "Mirador clasico sobre Roma y bajada suave a una de las plazas mas elegantes."
+
       - step_id: "D3-S3"
         time:
           start: "12:00"
           end: "14:00"
-        title: "Plaza de España + Via dei Condotti + comida centro"
-        location:
-          name: "Spanish Steps / Via dei Condotti"
+        title: "Paseo Popolo -> centro historico + comida"
+        from:
+          name: "Piazza del Popolo"
           maps:
-            spagna: "https://www.google.com/maps/search/?api=1&query=Spanish%20Steps%2C%20Rome"
-            condotti: "https://www.google.com/maps/search/?api=1&query=Via%20dei%20Condotti%2C%20Roma"
-        description: "Paseo urbano fino (shopping/arquitectura) y comida por el centro sin prisas."
+            place: "https://www.google.com/maps/search/?api=1&query=Piazza%20del%20Popolo%2C%20Roma"
+        to:
+          name: "Centro historico (zona Panteon / Largo Argentina)"
+          maps:
+            pantheon_area: "https://www.google.com/maps/search/?api=1&query=Pantheon%2C%20Rome"
+            largo_argentina: "https://www.google.com/maps/search/?api=1&query=Largo%20di%20Torre%20Argentina%2C%20Roma"
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Piazza%20del%20Popolo%2C%20Roma&destination=Pantheon%2C%20Rome&travelmode=walking"
+        move:
+          mode: "walk"
+          estimated_duration_min: 30
+        history: "Bajas desde el eje monumental norte hacia el centro historico evitando repetir Plaza de Espana."
+        food:
+          slot: true
+          recommendations_nearby:
+            - "Pizzarium - pizza al taglio"
+            - "Armando al Pantheon - cocina romana"
+            - "Rosticceria o pizza al taglio por Corso y centro"
+
       - step_id: "D3-S4"
         time:
           start: "14:30"
           end: "15:15"
-        title: "Panteón (interior) — SLOT RECOMENDADO"
+        title: "Panteon (interior) - SLOT FIJO"
         ticketed: true
         ticket:
           name: "Pantheon entry"
           provider: "Musei Italiani (oficial)"
-          buy_url: "https://www.google.com/maps/search/?api=1&query=Musei%20Italiani%20Pantheon%20ticket"
           slot: "2026-03-06T14:30:00"
-          notes:
-            - "Ticket oficial (5€). Ideal reservar franja para evitar colas."
         location:
           name: "Pantheon"
           maps:
             place: "https://www.google.com/maps/search/?api=1&query=Pantheon%2C%20Rome"
-        description: "Obra maestra de ingeniería romana. Interior impresionante por cúpula y óculo; visita eficiente si vas con hora."
+            directions_walk: "https://www.google.com/maps/dir/?api=1&origin=Pantheon%2C%20Rome&destination=Pantheon%2C%20Rome&travelmode=walking"
+        history: "Visita diurna para apreciar el interior: cupula, oculo y proporciones. Complementa el exterior nocturno del dia 1."
+
       - step_id: "D3-S5"
         time:
-          start: "15:15"
+          start: "15:30"
           end: "18:15"
-        title: "Castel Sant'Angelo + paseo por el Tíber (opcional interior)"
+        title: "Castel Sant'Angelo + paseo por el Tiber"
         from:
           name: "Pantheon"
           maps:
@@ -485,23 +707,21 @@ days:
         move:
           mode: "walk"
           estimated_duration_min: 20
-        ticketed:
-          optional: true
-          notes:
-            - "Si entras, compra slot online para evitar cola; si no, el exterior y el puente ya merecen."
-        description: "Fortaleza icónica y uno de los mejores paseos al atardecer. Buen cierre antes de cena en el centro."
+        history: "Fortaleza y punto estrategico junto al Tiber. Buen tramo para caminar y cerrar el dia con vistas y luz de tarde."
+
       - step_id: "D3-S6"
         time:
           start: "20:00"
           end: "22:30"
-        title: "Cena libre (Navona / Campo de' Fiori / Trastevere repeat)"
+        title: "Cena por Navona / Campo de' Fiori"
         location:
-          name: "Cena libre"
+          name: "Zona centro historico"
           maps:
             navona: "https://www.google.com/maps/search/?api=1&query=Piazza%20Navona%2C%20Roma"
             campo_de_fiori: "https://www.google.com/maps/search/?api=1&query=Campo%20de%27%20Fiori%2C%20Roma"
-            trastevere: "https://www.google.com/maps/search/?api=1&query=Trastevere%2C%20Rome"
-        description: "Elige según energía. Centro histórico de noche suele ser un highlight del viaje."
+            directions_walk: "https://www.google.com/maps/dir/?api=1&destination=Piazza%20Navona%2C%20Roma&travelmode=walking"
+        history: "Cierre nocturno por el centro historico, sin repetir los bloques de Spagna y Condotti del dia 1."
+
   - day_id: "D4"
     date: "2026-03-07"
     label: "Caracalla + Aventino + regreso a por maletas + salida 15:15"
@@ -510,12 +730,14 @@ days:
         time:
           start: "08:30"
           end: "09:00"
-        title: "Desayuno + check-out logístico"
+        title: "Desayuno + check-out logistico"
         location:
           name: "Domus Vitra (Hotel)"
           maps:
             place: "https://www.google.com/maps/search/?api=1&query=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%20Roma"
-        description: "Deja maletas en consigna del hotel para moverte ligero."
+            directions_walk: "https://www.google.com/maps/dir/?api=1&destination=Domus%20Vitra%2C%20Via%20Cavour%20275%2C%2000184%20Roma&travelmode=walking"
+        history: "Deja maletas en consigna del hotel para moverte ligero."
+
       - step_id: "D4-S1"
         time:
           start: "09:00"
@@ -534,21 +756,21 @@ days:
         move:
           mode: "transit_preferred"
           estimated_duration_min: 25
-        description: "Traslado corto. Las termas suelen ser más tranquilas que los super-top del centro."
+        history: "Traslado corto. Las termas suelen ser mas tranquilas que los super-top del centro."
+
       - step_id: "D4-S2"
         time:
           start: "09:30"
           end: "11:00"
         title: "Termas de Caracalla (visita)"
-        ticketed:
-          optional: true
-          notes:
-            - "Normalmente no se agota como Coliseo/Borghese, pero online ahorra cola."
+        ticketed: true
         location:
           name: "Terme di Caracalla"
           maps:
             place: "https://www.google.com/maps/search/?api=1&query=Baths%20of%20Caracalla%2C%20Rome"
-        description: "Ruinas gigantescas y fáciles de recorrer. Buen contraste con el centro monumental."
+            directions_walk: "https://www.google.com/maps/dir/?api=1&destination=Baths%20of%20Caracalla%2C%20Rome&travelmode=walking"
+        history: "Ruinas gigantescas y faciles de recorrer. Buen contraste con el centro monumental."
+
       - step_id: "D4-S3"
         time:
           start: "11:00"
@@ -567,7 +789,8 @@ days:
         move:
           mode: "walk"
           estimated_duration_min: 25
-        description: "Miradores con vibe muy romano. El Keyhole es un momento corto pero memorable."
+        history: "Miradores con un ambiente muy romano. El Keyhole es un momento corto pero memorable."
+
       - step_id: "D4-S4"
         time:
           start: "12:10"
@@ -586,7 +809,7 @@ days:
         move:
           mode: "transit_or_taxi"
           estimated_duration_min: 30
-        description: "Cierra el viaje con margen. Objetivo: salir del hotel ~13:00 para llegar bien a las 15:15."
+        history: "Cierra el viaje con margen. Objetivo: salir del hotel sobre las 13:00 para llegar bien a las 15:15."
 
 tickets_to_buy:
   - id: "T1"
@@ -600,6 +823,7 @@ tickets_to_buy:
       maps_search: "https://www.google.com/maps/search/?api=1&query=ticketing.colosseo.it"
     used_in_steps: ["D2-S1", "D2-S2"]
     reason: "Aforo y controles; primera hora = menos gente y mejor experiencia."
+
   - id: "T2"
     name: "Galleria Borghese (timed entry)"
     must_buy: true
@@ -610,7 +834,8 @@ tickets_to_buy:
       website_hint: "Galleria Borghese (reserva obligatoria)"
       maps_search: "https://www.google.com/maps/search/?api=1&query=Galleria%20Borghese%20official%20tickets"
     used_in_steps: ["D3-S1"]
-    reason: "Acceso por turnos; se agota y el slot temprano va más fluido."
+    reason: "Acceso por turnos; se agota y el slot temprano va mas fluido."
+
   - id: "T3"
     name: "Pantheon interior entry"
     must_buy: true
@@ -621,26 +846,226 @@ tickets_to_buy:
       website_hint: "Musei Italiani (ticket oficial)"
       maps_search: "https://www.google.com/maps/search/?api=1&query=Musei%20Italiani%20Pantheon%20biglietto"
     used_in_steps: ["D3-S4"]
-    reason: "Evita colas y asegura entrada en una franja perfecta tras Borghese + comida."
+    reason: "Evita colas y asegura entrada en una franja perfecta tras Borghese y comida."
+
   - id: "T4"
     name: "Musei Capitolini"
-    must_buy: false
-    optional: true
+    must_buy: true
     date: "2026-03-05"
-    recommended_slot_local: "15:35"
-    duration_block: "15:35-17:45"
+    recommended_slot_local: "15:55"
+    duration_block: "15:55-17:45"
     buy_official:
       maps_search: "https://www.google.com/maps/search/?api=1&query=Musei%20Capitolini%20tickets"
     used_in_steps: ["D2-S7"]
-    reason: "Muy buen cierre del día clásico (y encaja perfecto con Campidoglio/Roca Tarpeya)."
+    reason: "Cierre estable del dia clasico con narrativa imperial y vistas al Foro."
+
   - id: "T5"
     name: "Terme di Caracalla"
-    must_buy: false
-    optional: true
+    must_buy: true
     date: "2026-03-07"
     recommended_slot_local: "09:30"
     duration_block: "09:30-11:00"
     buy_official:
       maps_search: "https://www.google.com/maps/search/?api=1&query=Baths%20of%20Caracalla%20tickets"
     used_in_steps: ["D4-S2"]
-    reason: "Normalmente no se agota, pero online te deja entrar directo si hay cola."
+    reason: "Online te deja entrar directo y mantiene estable el ultimo dia."
+
+history_expansion_by_step_id:
+  D1-S0:
+    history: >
+      Tu llegada cae en una zona clave para entender Roma por capas. Estas entre el
+      Esquilino y Monti, muy cerca de ejes antiguos que conectaban areas populares
+      con el centro monumental. Es un buen punto base porque en pocos minutos puedes
+      saltar de Roma tardoantigua a Roma barroca y al centro historico.
+    sources:
+      - "https://en.wikipedia.org/wiki/Trastevere"
+      - "https://en.wikipedia.org/wiki/Santa_Maria_Maggiore"
+
+  D1-S1:
+    history: >
+      Monti es de los barrios mas romanos para arrancar porque mezcla callejuelas,
+      plazas pequenas y vida local en un area historica pegada al corazon antiguo.
+      Tradicionalmente se asocia a la proximidad de la Suburra, lo que explica su
+      trama urbana mas organica. Ideal para comer sin depender de colas ni reservas.
+    sources:
+      - "https://en.wikipedia.org/wiki/Santa_Maria_Maggiore"
+
+  D1-S2:
+    history: >
+      Santa Maria Maggiore es una de las cuatro basilicas papales mayores. La basilica
+      actual arranca en el siglo V y se vincula al contexto posterior al Concilio de Efeso.
+      Fue impulsada por el papa Sixto III, consagrada en 434 y conserva parte de su
+      estructura original con mosaicos tempranos que reflejan debates teologicos y poder papal.
+    sources:
+      - "https://press.vatican.va/various/basiliche/sm_maggiore/en/storia/interno.htm"
+      - "https://en.wikipedia.org/wiki/Santa_Maria_Maggiore"
+      - "https://www.britannica.com/place/Santa-Maria-Maggiore-church-Rome-Italy"
+
+  D1-S3:
+    history: >
+      Este paseo es un cambio de epoca a proposito: sales de la Roma cristiana antigua
+      hacia el entorno de Barberini, simbolo de la Roma barroca del siglo XVII, cuando
+      papas y familias poderosas transformaron la ciudad con arquitectura y teatro urbano.
+    sources:
+      - "https://en.wikipedia.org/wiki/Palazzo_Barberini"
+      - "https://barberinicorsini.org/en/palazzo-barberini/"
+
+  D1-S4:
+    history: >
+      La Fontana del Tritone, de 1642 a 1643, es obra de Gian Lorenzo Bernini y fue encargada
+      por el papa Urbano VIII Barberini. Ademas de ornamental, reforzaba la presencia del agua
+      en la plaza y el nuevo poder urbano del entorno Barberini.
+    sources:
+      - "https://en.wikipedia.org/wiki/Fontana_del_Tritone%2C_Rome"
+
+  D1-S5:
+    history: >
+      El tramo hacia Spagna te mete en la Roma escenografica. La escalinata de la
+      Scalinata di Trinita dei Monti se construyo entre 1723 y 1725 para conectar de
+      forma monumental la plaza inferior con la iglesia superior y convertir la pendiente
+      en un gran escenario publico.
+    sources:
+      - "https://en.wikipedia.org/wiki/Spanish_Steps"
+
+  D1-S6:
+    history: >
+      Spagna y Trinita dei Monti funcionan como un set urbano planificado: subir aqui
+      no es solo por la vista, es por sentir como Roma usa desniveles y perspectivas
+      para impresionar. Es el complemento perfecto al dia imperial.
+    sources:
+      - "https://en.wikipedia.org/wiki/Spanish_Steps"
+
+  D1-S7:
+    history: >
+      Piazza del Popolo fue durante siglos puerta simbolica de acceso por la Via Flaminia.
+      Su forma actual es en gran parte resultado de la remodelacion neoclasica de Giuseppe
+      Valadier, que reorganizo el espacio para crear una entrada capitalina moderna y ordenada.
+    sources:
+      - "https://en.wikipedia.org/wiki/Piazza_del_Popolo"
+
+  D1-S8:
+    history: >
+      El Pincio es uno de los miradores clasicos sobre el centro historico. Es valioso como
+      mapa mental: desde aqui se entiende la densidad del casco antiguo, el Tiber como eje
+      y el patron de cupulas y campanarios.
+    sources:
+      - "https://en.wikipedia.org/wiki/Piazza_del_Popolo"
+
+  D1-S9:
+    history: >
+      El paseo hacia el Panteon al anochecer te lleva al corazon del centro historico,
+      donde las distancias cortas y el tejido medieval y renacentista hacen que cada giro
+      revele una plaza. Llegar al Panteon de noche refuerza su presencia monumental.
+    sources:
+      - "https://en.wikipedia.org/wiki/Pantheon%2C_Rome"
+
+  D1-S10:
+    history: >
+      El Panteon actual se levanta sobre un templo anterior asociado a Agripa. Tras incendios,
+      el edificio presente fue ordenado por Adriano y probablemente se dedico hacia el ano 126 d.C.
+      Adriano mantuvo la inscripcion de Agripa en el portico, algo que confunde a muchos visitantes.
+    sources:
+      - "https://en.wikipedia.org/wiki/Pantheon%2C_Rome"
+
+  D1-S11:
+    history: >
+      El tramo Panteon a Trevi conecta dos momentos de Roma: el clasicismo imperial del
+      Panteon con el barroco tardio de la gran fuente. Es una caminata iconica por el centro
+      donde Roma se disfruta como ciudad vivida, no como museo.
+    sources:
+      - "https://en.wikipedia.org/wiki/Trevi_Fountain"
+      - "https://en.wikipedia.org/wiki/Pantheon%2C_Rome"
+
+  D1-S12:
+    history: >
+      Navona y Campo de' Fiori cierran el dia con historia y vida nocturna. Piazza Navona ocupa
+      el trazado del Estadio de Domiciano y por eso conserva su forma alargada. Campo de' Fiori,
+      en cambio, recuerda la ejecucion de Giordano Bruno en 1600, hoy evocada por su monumento.
+    sources:
+      - "https://en.wikipedia.org/wiki/Piazza_Navona"
+      - "https://en.wikipedia.org/wiki/Monument_to_Giordano_Bruno"
+
+  D2-S6:
+    history: >
+      Campidoglio y su entorno concentran simbolismo romano, pero aqui el punto fuerte es la
+      Roca Tarpeya: la tradicion la asocia al castigo publico de traidores arrojados desde el
+      acantilado. El Capitolio era centro del poder y la Tarpeya un recordatorio fisico de disciplina politica.
+    sources:
+      - "https://en.wikipedia.org/wiki/Santa_Maria_Maggiore"
+
+  D2-S8:
+    history: >
+      El Gueto de Roma nace como institucion en 1555 con la bula Cum nimis absurdum,
+      que obligo a los judios de Roma a vivir concentrados en un area amurallada.
+      Dentro del area esta el Portico d'Ottavia, complejo construido por iniciativa de Augusto
+      entre 27 y 23 a.C. y restaurado en epocas posteriores.
+    sources:
+      - "https://en.wikipedia.org/wiki/Cum_nimis_absurdum"
+      - "https://en.wikipedia.org/wiki/Roman_Ghetto"
+      - "https://www.italia.it/en/lazio/rome/portico-d-ottavia"
+      - "https://www.turismoroma.it/en/places/portico-octavia"
+
+  D2-S9:
+    history: >
+      Ponte Fabricio es el puente romano en uso continuo mas antiguo de Roma. Se construyo
+      en 62 a.C. por encargo de Lucius Fabricius para sustituir un paso anterior de madera.
+      Cruzarlo es literalmente caminar por infraestructura republicana aun funcional.
+    sources:
+      - "https://en.wikipedia.org/wiki/Pons_Fabricius"
+      - "https://turismoroma.it/en/places/pons-fabricius"
+
+  D2-S10:
+    history: >
+      Subir al Gianicolo es salir del plano callejero para leer Roma desde arriba. El Janiculo
+      fue escenario de hechos clave del Risorgimento y en 1883 el area se dedico a la memoria
+      de la Defensa de Roma, convirtiendose en paseo publico y memorial.
+    sources:
+      - "https://www.turismoroma.it/en/places/janiculum-hill"
+
+  D2-S11:
+    history: >
+      En el punto alto esta el Monumento a Garibaldi, una estatua ecuestre disenada por Emilio Gallori
+      e inaugurada el 20 de septiembre de 1895. Los relieves y grupos escultoricos conmemoran
+      episodios del Risorgimento y la defensa de Roma de 1849.
+    sources:
+      - "https://en.wikipedia.org/wiki/Monument_to_Garibaldi_%28Rome%29"
+
+  D2-S12:
+    history: >
+      La bajada te devuelve a Trastevere, cuyo nombre viene de trans Tiberim, al otro lado del Tiber.
+      Historicamente fue un distrito con identidad propia, asociado a comunidades fuera del nucleo
+      civico clasico y con un trazado que se siente mas barrio que avenida monumental.
+    sources:
+      - "https://en.wikipedia.org/wiki/Trastevere"
+
+  D2-S13:
+    history: >
+      Trastevere es el cierre perfecto del dia porque contrasta con la Roma imperial:
+      aqui la historia esta en la continuidad del barrio, en plazas pequenas y vida nocturna.
+      Es la Roma caminable, con identidad local, que completa el viaje mas alla de los grandes monumentos.
+    sources:
+      - "https://en.wikipedia.org/wiki/Trastevere"
+
+  D3-S3:
+    history: >
+      Este tramo se disena para evitar repetir Spagna y aun asi cruzar hacia el centro historico.
+      Es un paseo de tejido urbano mas que de un solo monumento: calles, plazas y transiciones
+      que muestran como Roma se recompone una y otra vez sobre si misma.
+    sources:
+      - "https://en.wikipedia.org/wiki/Piazza_del_Popolo"
+
+  D3-S4:
+    history: >
+      Entrar al Panteon de dia completa la experiencia del exterior nocturno: aqui manda la luz.
+      El edificio actual fue ordenado por Adriano sobre el sitio del templo de Agripa. La inscripcion
+      antigua se conserva por decision politica y convierte al edificio en un gran ejemplo de continuidad y propaganda.
+    sources:
+      - "https://en.wikipedia.org/wiki/Pantheon%2C_Rome"
+
+  D3-S5:
+    history: >
+      Castel Sant'Angelo nacio como Mausoleo de Adriano y se construyo entre 123 y 139 d.C.
+      Con el tiempo se militarizo, se integro en las defensas urbanas y la tradicion cuenta
+      que en 590 el arcangel Miguel aparecio sobre el edificio guardando la espada, originando su nombre actual.
+    sources:
+      - "https://en.wikipedia.org/wiki/Castel_Sant%27Angelo"

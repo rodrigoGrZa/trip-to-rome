@@ -31,6 +31,11 @@ export interface TicketRef {
   notes?: string[];
 }
 
+export interface FoodInfo {
+  slot?: boolean;
+  recommendations_nearby?: string[];
+}
+
 export interface NearbyPoi {
   name: string;
   note?: string;
@@ -40,7 +45,9 @@ export interface NearbyPoi {
 export interface StepBase {
   step_id: string;
   title: string;
-  description: string;
+  description?: string;
+  history?: string;
+  food?: FoodInfo;
   time: {
     start: string;
     end: string;
@@ -80,6 +87,11 @@ export interface TicketToBuy {
   };
 }
 
+export interface HistoryExpansion {
+  history: string;
+  sources?: string[];
+}
+
 export interface TripData {
   trip: {
     city: string;
@@ -99,6 +111,7 @@ export interface TripData {
   days: TripDay[];
   tickets_to_buy?: TicketToBuy[];
   geo_cache?: Record<string, Coordinates>;
+  history_expansion_by_step_id?: Record<string, HistoryExpansion>;
 }
 
 export interface TimelineStep extends StepBase {
@@ -112,6 +125,7 @@ export interface TimelineStep extends StepBase {
   locationQuery: string | null;
   mapsPlace: string | null;
   directionsUrl: string | null;
+  narrative: string;
 }
 
 export interface GeocodedLocation {

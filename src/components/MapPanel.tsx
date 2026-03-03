@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { divIcon } from 'leaflet';
 import {
   CircleMarker,
@@ -15,11 +15,16 @@ import type { GeocodedLocation, TimelineStep } from '../types';
 interface MapPanelProps {
   points: GeocodedLocation[];
   steps: TimelineStep[];
+  now: Date;
   activeStepId: string | null;
+  focusedStepId: string | null;
   completedCount: number;
   hotelQuery?: string | null;
   hotelAliases?: string[];
   hotelPoint?: GeocodedLocation | null;
+  onStepPointClick?: (stepId: string) => void;
+  hiddenDayIds: string[];
+  onHiddenDayIdsChange: React.Dispatch<React.SetStateAction<string[]>>;
 }
 
 interface RouteSegment {
@@ -42,13 +47,20 @@ interface RouteSegment {
 export function MapPanel({
   points,
   steps,
+  now,
   activeStepId,
+  focusedStepId,
   completedCount,
   hotelQuery,
   hotelAliases = [],
   hotelPoint: explicitHotelPoint,
+  onStepPointClick,
+  hiddenDayIds,
+  onHiddenDayIdsChange,
 }: MapPanelProps) {
-  const [hiddenDayIds, setHiddenDayIds] = useState<string[]>([]);
+  const [isCompactViewport, setIsCompactViewport] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 760px)').matches : false,
+  );
   const pointsByQuery = useMemo(() => new Map(points.map((point) => [point.query, point])), [points]);
   const dayColors = useMemo(() => buildDayColorMap(steps), [steps]);
   const dayEntries = useMemo(
@@ -67,6 +79,10 @@ export function MapPanel({
   const activeStep = useMemo(
     () => steps.find((item) => item.step_id === activeStepId) ?? null,
     [activeStepId, steps],
+  );
+  const focusedStep = useMemo(
+    () => steps.find((item) => item.step_id === focusedStepId) ?? null,
+    [focusedStepId, steps],
   );
   const hotelPoint = useMemo(() => {
     if (explicitHotelPoint) {
@@ -121,8 +137,18 @@ export function MapPanel({
     return pointsByQuery.get(activeStep.locationQuery) ?? null;
   }, [activeStep, hiddenDayIds, pointsByQuery]);
 
-  const center = activePoint
-    ? ([activePoint.lat, activePoint.lng] as [number, number])
+  const focusedPoint = useMemo(() => {
+    if (!focusedStep?.locationQuery) {
+      return null;
+    }
+
+    return pointsByQuery.get(focusedStep.locationQuery) ?? null;
+  }, [focusedStep, pointsByQuery]);
+
+  const center = focusedPoint
+    ? ([focusedPoint.lat, focusedPoint.lng] as [number, number])
+    : activePoint
+      ? ([activePoint.lat, activePoint.lng] as [number, number])
     : visibleRoutePoints[0]
       ? ([visibleRoutePoints[0].lat, visibleRoutePoints[0].lng] as [number, number])
       : rawRoutePoints[0]
@@ -140,15 +166,48 @@ export function MapPanel({
   }, [visibleSteps]);
 
   const toggleDay = (dayId: string) => {
-    setHiddenDayIds((current) =>
+    onHiddenDayIdsChange((current) =>
       current.includes(dayId) ? current.filter((item) => item !== dayId) : [...current, dayId],
     );
   };
 
+  useEffect(() => {
+    if (!focusedStep || !hiddenDayIds.includes(focusedStep.dayId)) {
+      return;
+    }
+
+    onHiddenDayIdsChange((current) => current.filter((item) => item !== focusedStep.dayId));
+  }, [focusedStep, hiddenDayIds, onHiddenDayIdsChange]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    const mediaQuery = window.matchMedia('(max-width: 760px)');
+    const handleChange = () => {
+      setIsCompactViewport(mediaQuery.matches);
+    };
+
+    handleChange();
+    mediaQuery.addEventListener('change', handleChange);
+
+    return () => {
+      mediaQuery.removeEventListener('change', handleChange);
+    };
+  }, []);
+
   return (
     <div className="map-shell">
-      <MapContainer center={center} zoom={13} scrollWheelZoom className="map-canvas">
-        <MapViewport points={visibleRoutePoints.length > 0 ? visibleRoutePoints : rawRoutePoints} activePoint={activePoint} />
+      <MapContainer
+        center={center}
+        zoom={13}
+        className="map-canvas"
+      >
+        <MapViewport
+          points={visibleRoutePoints.length > 0 ? visibleRoutePoints : rawRoutePoints}
+          activePoint={focusedPoint ?? activePoint}
+        />
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -166,6 +225,7 @@ export function MapPanel({
                 dashArray: segment.dashArray,
                 lineCap: 'round',
                 lineJoin: 'round',
+                interactive: false,
               }}
             />
           ))}
@@ -182,6 +242,7 @@ export function MapPanel({
                 opacity: segment.opacity,
                 lineCap: 'round',
                 lineJoin: 'round',
+                interactive: false,
               }}
             />
           ))}
@@ -218,26 +279,49 @@ export function MapPanel({
             return null;
           }
 
-          const isActive = activePoint?.query === point.query;
+          const isFocusedPoint = focusedPoint?.query === point.query && focusedStep?.step_id === step.step_id;
+          const isActive = isFocusedPoint || (activePoint?.query === point.query && activeStep?.step_id === step.step_id);
           const pointColor = dayColors.get(step.dayId) ?? '#8c7e6f';
           const isDone = index < completedCount;
+          const visibleRadius = isActive ? (isCompactViewport ? 12 : 10) : isCompactViewport ? 7.5 : 6;
+          const tapRadius = isCompactViewport ? visibleRadius + 9 : visibleRadius;
+          const clickHandlers = onStepPointClick
+            ? {
+                click: () => onStepPointClick(step.step_id),
+              }
+            : undefined;
 
           return (
-            <CircleMarker
-              key={`${pointKey}-${index}`}
-              center={[point.lat, point.lng]}
-              radius={isActive ? 10 : 6}
-              pathOptions={{
-                color: isActive ? '#1f1a17' : '#f7f1ea',
-                weight: 2,
-                fillColor: pointColor,
-                fillOpacity: isActive ? 0.98 : isDone ? 0.9 : 0.45,
-              }}
-            >
-              <Tooltip direction="top" offset={[0, -8]}>
-                {point.label}
-              </Tooltip>
-            </CircleMarker>
+            <Fragment key={`${pointKey}-${index}-group`}>
+              {isCompactViewport ? (
+                <CircleMarker
+                  key={`${pointKey}-${index}-tap`}
+                  center={[point.lat, point.lng]}
+                  radius={tapRadius}
+                  eventHandlers={clickHandlers}
+                  pathOptions={{
+                    stroke: false,
+                    fillOpacity: 0.01,
+                  }}
+                />
+              ) : null}
+              <CircleMarker
+                key={`${pointKey}-${index}`}
+                center={[point.lat, point.lng]}
+                radius={visibleRadius}
+                eventHandlers={clickHandlers}
+                pathOptions={{
+                  color: isActive ? '#1f1a17' : '#f7f1ea',
+                  weight: 2,
+                  fillColor: pointColor,
+                  fillOpacity: isActive ? 0.98 : isDone ? 0.9 : 0.45,
+                }}
+              >
+                <Tooltip direction="top" offset={[0, -8]}>
+                  {point.label}
+                </Tooltip>
+              </CircleMarker>
+            </Fragment>
           );
         })}
       </MapContainer>
@@ -448,11 +532,12 @@ function buildArrowHead(from: [number, number], to: [number, number]) {
   const arrowLength = Math.min(0.00045, length * 0.35);
   const wingAngle = Math.PI / 7;
   const baseAngle = Math.atan2(dy, dx);
+  const midpoint: [number, number] = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2];
+  const tip = projectPoint(midpoint, baseAngle, Math.min(arrowLength * 0.45, length * 0.12), cosLat);
+  const left = projectPoint(tip, baseAngle + Math.PI - wingAngle, arrowLength, cosLat);
+  const right = projectPoint(tip, baseAngle + Math.PI + wingAngle, arrowLength, cosLat);
 
-  const left = projectPoint(to, baseAngle + Math.PI - wingAngle, arrowLength, cosLat);
-  const right = projectPoint(to, baseAngle + Math.PI + wingAngle, arrowLength, cosLat);
-
-  return [left, to, right] as [[number, number], [number, number], [number, number]];
+  return [left, tip, right] as [[number, number], [number, number], [number, number]];
 }
 
 function projectPoint(origin: [number, number], angle: number, distance: number, cosLat: number) {
@@ -476,6 +561,44 @@ function buildEdgeKey(from: GeocodedLocation, to: GeocodedLocation) {
   return [from.query, to.query].sort().join('::');
 }
 
+function getInitialHiddenDayIds(steps: TimelineStep[], now: Date) {
+  if (steps.length === 0) {
+    return [];
+  }
+
+  const dayIds = Array.from(new Set(steps.map((step) => step.dayId)));
+  const firstStep = steps[0];
+  const lastStep = steps.at(-1);
+
+  if (!firstStep || !lastStep) {
+    return [];
+  }
+
+  if (now < firstStep.startAt) {
+    return dayIds.filter((dayId) => dayId !== firstStep.dayId);
+  }
+
+  if (now > lastStep.endAt) {
+    return [];
+  }
+
+  const currentDate = toDateKey(now);
+  const currentDayId = steps.find((step) => step.date === currentDate)?.dayId;
+
+  if (!currentDayId) {
+    return dayIds.filter((dayId) => dayId !== firstStep.dayId);
+  }
+
+  return dayIds.filter((dayId) => dayId !== currentDayId);
+}
+
+function toDateKey(value: Date) {
+  const year = value.getFullYear();
+  const month = `${value.getMonth() + 1}`.padStart(2, '0');
+  const day = `${value.getDate()}`.padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 function MapViewport({
   points,
   activePoint,
@@ -490,8 +613,10 @@ function MapViewport({
       map.invalidateSize();
 
       if (activePoint) {
-        map.setView([activePoint.lat, activePoint.lng], Math.max(map.getZoom(), 14), {
-          animate: false,
+        map.flyTo([activePoint.lat, activePoint.lng], Math.max(map.getZoom(), 14), {
+          animate: true,
+          duration: 0.75,
+          easeLinearity: 0.25,
         });
         return;
       }
@@ -499,7 +624,12 @@ function MapViewport({
       if (points.length > 1) {
         map.fitBounds(
           points.map((point) => [point.lat, point.lng] as [number, number]),
-          { padding: [40, 40] },
+          {
+            padding: [40, 40],
+            animate: true,
+            duration: 0.75,
+            easeLinearity: 0.25,
+          },
         );
       }
     };

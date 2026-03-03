@@ -1,4 +1,5 @@
 import { startTransition, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
+import type { MouseEvent as ReactMouseEvent } from 'react';
 import { MapPanel } from './components/MapPanel';
 import { tripData } from './data/trip';
 import { geocodeTimeline } from './lib/geocoding';
@@ -9,6 +10,7 @@ import {
   getCompletedCount,
   getCurrentStep,
   getDayStepStatus,
+  getInitialHiddenDayIds,
   getPlaceAliases,
   getPlaceSearchQuery,
   getScrollTarget,
@@ -19,12 +21,18 @@ export function App() {
   const steps = useMemo(() => flattenTimeline(tripData.days), []);
   const [liveNow, setLiveNow] = useState(() => new Date());
   const [simulatedNow, setSimulatedNow] = useState<Date | null>(() => readNowOverride());
+  const [isMapCollapsed, setIsMapCollapsed] = useState(false);
+  const [focusedStepId, setFocusedStepId] = useState<string | null>(null);
+  const [hiddenDayIds, setHiddenDayIds] = useState<string[]>(() =>
+    getInitialHiddenDayIds(flattenTimeline(tripData.days), readNowOverride() ?? new Date()),
+  );
   const [simulatedValue, setSimulatedValue] = useState(() =>
     toDateTimeLocalValue(readNowOverride() ?? new Date()),
   );
   const [points, setPoints] = useState<GeocodedLocation[]>([]);
   const [isMapReady, setIsMapReady] = useState(false);
   const [mapError, setMapError] = useState<string | null>(null);
+  const contentScrollRef = useRef<HTMLElement | null>(null);
   const stepRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const dayRefs = useRef<Record<string, HTMLElement | null>>({});
   const hasInitializedScrollRef = useRef(false);
@@ -93,7 +101,19 @@ export function App() {
     const element =
       scrollTarget.kind === 'step' ? stepRefs.current[scrollTarget.id] : dayRefs.current[scrollTarget.id];
 
-    element?.scrollIntoView({ behavior, block: 'start' });
+    const container = contentScrollRef.current;
+    if (!container || !element) {
+      return;
+    }
+
+    const containerRect = container.getBoundingClientRect();
+    const elementRect = element.getBoundingClientRect();
+    const top = elementRect.top - containerRect.top + container.scrollTop - 16;
+
+    container.scrollTo({
+      top: Math.max(0, top),
+      behavior,
+    });
   });
 
   useEffect(() => {
@@ -151,29 +171,89 @@ export function App() {
     writeNowOverride(next);
   };
 
+  const scrollStepIntoView = useEffectEvent((stepId: string) => {
+    const element = stepRefs.current[stepId];
+    const container = contentScrollRef.current;
+    if (!element || !container) {
+      return;
+    }
+
+    const containerRect = container.getBoundingClientRect();
+    const elementRect = element.getBoundingClientRect();
+    const top = elementRect.top - containerRect.top + container.scrollTop - 16;
+
+    container.scrollTo({
+      top: Math.max(0, top),
+      behavior: 'smooth',
+    });
+  });
+
+  const handleMapPointClick = useEffectEvent((stepId: string) => {
+    setFocusedStepId(stepId);
+    scrollStepIntoView(stepId);
+  });
+
+  const focusStepOnMap = useEffectEvent((stepId: string) => {
+    setFocusedStepId(stepId);
+  });
+
+  const handleStepCardClick = useEffectEvent(
+    (event: ReactMouseEvent<HTMLDivElement>, stepId: string) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('a, button, summary, details, input, label')) {
+        return;
+      }
+
+      focusStepOnMap(stepId);
+    },
+  );
+
   return (
-    <main className="app-shell">
-      <section className="map-section">
+    <main className={`app-shell${isMapCollapsed ? ' is-map-collapsed' : ''}`}>
+      <section className={`map-section${isMapCollapsed ? ' is-collapsed' : ''}`}>
         <div className="map-frame">
-          {!isMapReady && <div className="map-state">Resolviendo ruta...</div>}
-          {isMapReady && points.length > 0 ? (
+          <button
+            type="button"
+            className={`map-toggle${isMapCollapsed ? ' is-collapsed' : ''}`}
+            onClick={() => setIsMapCollapsed((current) => !current)}
+            aria-expanded={!isMapCollapsed}
+            aria-label={isMapCollapsed ? 'Mostrar mapa' : 'Ocultar mapa'}
+          >
+            <span className="map-toggle__label">{isMapCollapsed ? 'Mostrar mapa' : 'Ocultar mapa'}</span>
+            <span className="map-toggle__icon" aria-hidden="true">
+              <span />
+            </span>
+          </button>
+          {!isMapCollapsed && !isMapReady && <div className="map-state">Resolviendo ruta...</div>}
+          {!isMapCollapsed && isMapReady && points.length > 0 ? (
             <MapPanel
               points={points}
               steps={steps}
+              now={now}
               activeStepId={activeStep?.step_id ?? null}
+              focusedStepId={focusedStepId}
               completedCount={completedCount}
               hotelQuery={tripData.trip.hotel ? getPlaceSearchQuery(tripData.trip.hotel) : null}
               hotelAliases={hotelAliases}
               hotelPoint={hotelPoint}
+              onStepPointClick={handleMapPointClick}
+              hiddenDayIds={hiddenDayIds}
+              onHiddenDayIdsChange={setHiddenDayIds}
             />
           ) : null}
-          {isMapReady && points.length === 0 ? (
+          {!isMapCollapsed && isMapReady && points.length === 0 ? (
             <div className="map-state">{mapError ?? 'No hay suficientes ubicaciones para dibujar la ruta.'}</div>
           ) : null}
         </div>
       </section>
 
-      <section className="content-section">
+      <section
+        className="content-section"
+        ref={(element) => {
+          contentScrollRef.current = element;
+        }}
+      >
+        <div className="content-scroll">
         <section className="simulator-panel">
           <div>
             <p className="eyebrow">Simulacion</p>
@@ -222,11 +302,18 @@ export function App() {
                 dayRefs.current[day.day_id] = element;
               }}
             >
+              {(() => {
+                const heading = buildDayHeading(day.label);
+
+                return (
               <header className="day-header">
                 <p className="eyebrow">{`Dia ${index + 1}`}</p>
-                <h2>{day.label}</h2>
+                <h2>{heading.title}</h2>
+                {heading.deck ? <p className="day-deck">{heading.deck}</p> : null}
                 <p>{formatDayLabel(day.date)}</p>
               </header>
+                );
+              })()}
 
               <div className="steps-grid">
                 {steps
@@ -242,6 +329,7 @@ export function App() {
                           stepRefs.current[step.step_id] = element;
                         }}
                         className={`step-card is-${status}${isActive ? ' is-focused' : ''}`}
+                        onClick={(event) => handleStepCardClick(event, step.step_id)}
                       >
                         <div className="step-card__header">
                           <p className="step-time">{formatTimeRange(step.time.start, step.time.end)}</p>
@@ -251,7 +339,7 @@ export function App() {
                         </div>
 
                         <h3>{step.title}</h3>
-                        <p className="step-copy">{step.description}</p>
+                        {step.narrative ? <p className="step-copy">{step.narrative}</p> : null}
 
                         <dl className="step-meta">
                           <div>
@@ -292,6 +380,24 @@ export function App() {
                           </ul>
                         ) : null}
 
+                        {step.food?.slot && step.food.recommendations_nearby?.length ? (
+                          <div className="food-block">
+                            <p className="eyebrow">Comer cerca</p>
+                            <ul className="poi-list">
+                              {step.food.recommendations_nearby.map((recommendation) => (
+                                <li key={recommendation}>{recommendation}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        ) : null}
+
+                        {tripData.history_expansion_by_step_id?.[step.step_id] ? (
+                          <details className="history-details" onClick={(event) => event.stopPropagation()}>
+                            <summary>Historia ampliada</summary>
+                            <p>{tripData.history_expansion_by_step_id[step.step_id].history}</p>
+                          </details>
+                        ) : null}
+
                         {(step.ticket || typeof step.ticketed !== 'undefined') && (
                           <div className="ticket-block">
                             <p className="eyebrow">Ticket</p>
@@ -319,6 +425,7 @@ export function App() {
               </div>
             </article>
           ))}
+        </div>
         </div>
       </section>
     </main>
@@ -368,4 +475,24 @@ function toDateTimeLocalValue(value: Date) {
   const minutes = `${value.getMinutes()}`.padStart(2, '0');
 
   return `${year}-${month}-${day}T${hours}:${minutes}`;
+}
+
+function buildDayHeading(label: string) {
+  const parts = label
+    .split(/\s+\+\s+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+
+  if (parts.length <= 1) {
+    return { title: label, deck: '' };
+  }
+
+  const shouldUseTwoParts = parts[0].length < 18 || parts[0].split(/\s+/).length <= 2;
+  const titleParts = shouldUseTwoParts ? parts.slice(0, 2) : parts.slice(0, 1);
+  const deckParts = parts.slice(titleParts.length);
+
+  return {
+    title: titleParts.join(' + '),
+    deck: deckParts.join(' · '),
+  };
 }
