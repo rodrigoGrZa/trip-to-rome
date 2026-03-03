@@ -229,7 +229,6 @@ export function App() {
             <MapPanel
               points={points}
               steps={steps}
-              now={now}
               activeStepId={activeStep?.step_id ?? null}
               focusedStepId={focusedStepId}
               completedCount={completedCount}

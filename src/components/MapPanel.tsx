@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
 import { divIcon } from 'leaflet';
 import {
   CircleMarker,
@@ -15,7 +16,6 @@ import type { GeocodedLocation, TimelineStep } from '../types';
 interface MapPanelProps {
   points: GeocodedLocation[];
   steps: TimelineStep[];
-  now: Date;
   activeStepId: string | null;
   focusedStepId: string | null;
   completedCount: number;
@@ -24,7 +24,7 @@ interface MapPanelProps {
   hotelPoint?: GeocodedLocation | null;
   onStepPointClick?: (stepId: string) => void;
   hiddenDayIds: string[];
-  onHiddenDayIdsChange: React.Dispatch<React.SetStateAction<string[]>>;
+  onHiddenDayIdsChange: Dispatch<SetStateAction<string[]>>;
 }
 
 interface RouteSegment {
@@ -47,7 +47,6 @@ interface RouteSegment {
 export function MapPanel({
   points,
   steps,
-  now,
   activeStepId,
   focusedStepId,
   completedCount,
@@ -559,44 +558,6 @@ function buildDayColorMap(steps: TimelineStep[]) {
 
 function buildEdgeKey(from: GeocodedLocation, to: GeocodedLocation) {
   return [from.query, to.query].sort().join('::');
-}
-
-function getInitialHiddenDayIds(steps: TimelineStep[], now: Date) {
-  if (steps.length === 0) {
-    return [];
-  }
-
-  const dayIds = Array.from(new Set(steps.map((step) => step.dayId)));
-  const firstStep = steps[0];
-  const lastStep = steps.at(-1);
-
-  if (!firstStep || !lastStep) {
-    return [];
-  }
-
-  if (now < firstStep.startAt) {
-    return dayIds.filter((dayId) => dayId !== firstStep.dayId);
-  }
-
-  if (now > lastStep.endAt) {
-    return [];
-  }
-
-  const currentDate = toDateKey(now);
-  const currentDayId = steps.find((step) => step.date === currentDate)?.dayId;
-
-  if (!currentDayId) {
-    return dayIds.filter((dayId) => dayId !== firstStep.dayId);
-  }
-
-  return dayIds.filter((dayId) => dayId !== currentDayId);
-}
-
-function toDateKey(value: Date) {
-  const year = value.getFullYear();
-  const month = `${value.getMonth() + 1}`.padStart(2, '0');
-  const day = `${value.getDate()}`.padStart(2, '0');
-  return `${year}-${month}-${day}`;
 }
 
 function MapViewport({
